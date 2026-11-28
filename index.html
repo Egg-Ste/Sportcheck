@@ -1789,7 +1789,7 @@ function eltern() {
   if (s <= N) {
     const f = C.fakten[s - 1], a = S.antw[f.id];
     const unten = a ? `<div class="more"><p>${esc(f.mehr)}</p>${beleg(f.id, a)}</div>`
-      : '<div class="duo"><button class="btn" data-act="ja">Wusste ich vorher</button><button class="btn primary" data-act="nein">Neu für mich</button></div><button class="btn ghost" data-act="unklar">Davon gehört, aber noch unklar</button>';
+      : '<div class="duo"><button class="btn" data-act="ja">Wusste ich vorher</button><button class="btn primary" data-act="nein">Neu für mich</button></div><button class="btn ghost" data-act="unklar">Ist mir noch unklar</button>';
     return zeige(`${meter(`Hürde ${s} von ${N}`, Math.round(100 * (s - 1 + (a ? 1 : 0)) / N))}
       <article class="fact${a ? ' open' : ''}"><p class="q">Wussten Sie schon?</p><p class="hook">${esc(f.hook)}</p><h2 class="ftext">${esc(f.text)}</h2>${unten}</article>
       ${a ? `<button class="btn primary wide" data-act="weiter">${s < N ? 'Nächste Hürde' : 'Auf zur Zielgeraden'}</button>` : ''}`);

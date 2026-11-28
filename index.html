@@ -1897,7 +1897,8 @@ function malWand(s) {
   $('#w-stand').textContent = 'Live · aktualisiert ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + (DEMO ? ' · Beispieldaten' : '');
 }
 function wand() {
-  const url = C.oeffentlicheUrl || location.href.split('#')[0];
+  // Im Vorführmodus führt auch der QR-Code zur Demo-Abfrage – so landet beim Ausprobieren nichts in der Tabelle
+  const url = (C.oeffentlicheUrl || location.href.split('#')[0].split('?')[0]) + (DEMO && C.apiUrl ? '?demo' : '');
   $('#qr').innerHTML = qrSvg(url);
   const lade = async () => {
     if (DEMO) demoLive.push(...beispiel(C.anlass, 1, (Date.now() % 99991) + 1, 0));

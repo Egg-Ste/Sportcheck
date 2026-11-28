@@ -35,28 +35,43 @@ window.SC = {
     { id: 'f9', kurz: 'Verantwortung', hook: 'Mehr als Medaillen', text: 'In Klasse 9 und 10 geht es auch um Verantwortung: Inklusion, Mini-Praktikum im Verein und Erste Hilfe.', mehr: 'Inklusive Sporteinheiten mit dem GWN Sport-Team von Special Olympics NRW, dazu die AG „Unified Volleyball“. Der Erste-Hilfe-Kurs zählt auch für Trainerlizenz und Führerschein.' },
     { id: 'f10', kurz: 'Oberstufe & Abi', hook: 'Schneesport · Sport-LK · Trainerlizenz', text: 'Auch in der Oberstufe bleibt Sport ein Profil: Schneesport in den Alpen, Sport-Leistungskurs und eine Trainerlizenz.', mehr: 'In der EF gibt es ein Schneesport-Kompaktseminar mit einer Woche in den Alpen, in der Qualifikationsphase den Sport-LK bis ins Abitur und einen Kurs zur Fitnesstrainer-B-Lizenz.' }
   ],
+  // Wege: Jede Option passt zu einer Maßnahme, die das Team steuern kann. gruppe = Hebel für die Auswertung
   kanaele: [
-    { id: 'grundschule', label: 'Grundschule' },
-    { id: 'verein', label: 'Sportverein / Trainer' },
-    { id: 'eltern', label: 'Andere Eltern, Freunde' },
-    { id: 'geschwister', label: 'Geschwisterkind bei uns' },
-    { id: 'homepage', label: 'Schulhomepage' },
-    { id: 'social', label: 'Social Media' },
-    { id: 'presse', label: 'Zeitung / Radio' },
-    { id: 'infoabend', label: 'Elterninfoabend' },
-    { id: 'flyer', label: 'Flyer / Broschüre' },
+    { id: 'sportlehrkraft', label: 'Sportlehrkraft der Grundschule', gruppe: 'partner' },
+    { id: 'grundschule', label: 'Grundschule (Elternbrief, Aushang)', gruppe: 'partner' },
+    { id: 'verein', label: 'Sportverein oder Trainer', gruppe: 'partner' },
+    { id: 'sportklasse', label: 'Familien der Sport!Klasse', gruppe: 'familien' },
+    { id: 'schule', label: 'Andere Familien unserer Schule', gruppe: 'familien' },
+    { id: 'bekannte', label: 'Bekannte, andere Eltern', gruppe: 'familien' },
+    { id: 'infoabend', label: 'Elterninfoabend', gruppe: 'direkt' },
+    { id: 'homepage', label: 'Schulhomepage', gruppe: 'direkt' },
+    { id: 'instagram', label: 'Instagram', gruppe: 'direkt' },
+    { id: 'zeitung', label: 'NGZ / Rheinische Post', gruppe: 'presse' },
+    { id: 'norfbach', label: 'Norfbachkurier', gruppe: 'presse' },
+    { id: 'radio', label: 'Radio (NE-WS 89.4)', gruppe: 'presse' },
     { id: 'erstmals', label: 'Heute zum ersten Mal' },
     { id: 'anderes', label: 'Anderes' }
   ],
+  gruppen: { partner: 'Grundschule & Verein', familien: 'Familien & Bekannte', direkt: 'Direkt von der Schule', presse: 'Presse & Radio' },
+  wann: [
+    { id: 'frueh', label: 'Schon vor der 4. Klasse' },
+    { id: 'sommer', label: 'Rund um die Sommerferien' },
+    { id: 'herbst', label: 'In diesem Herbst' },
+    { id: 'heute', label: 'Heute' }
+  ],
+  // Gleiche ID wie bei den Wegen = Vergleich „erfahren über“ vs. „gewünscht“
   wunsch: [
-    { id: 'grundschule', label: 'In der Grundschule' },
-    { id: 'verein', label: 'Im Sportverein' },
-    { id: 'homepage', label: 'Auf der Schulhomepage' },
-    { id: 'social', label: 'Auf Social Media' },
-    { id: 'presse', label: 'In Zeitung / Radio' },
+    { id: 'sportlehrkraft', label: 'Über die Sportlehrkraft der Grundschule' },
+    { id: 'grundschule', label: 'Über die Grundschule (Elternbrief, Aushang)' },
+    { id: 'verein', label: 'Über den Sportverein' },
+    { id: 'sportklasse', label: 'Im Gespräch mit Sport!Klasse-Familien' },
     { id: 'infoabend', label: 'Am Elterninfoabend' },
-    { id: 'flyer', label: 'In Flyer / Broschüre' },
-    { id: 'anderes', label: 'Woanders' }
+    { id: 'homepage', label: 'Auf der Schulhomepage' },
+    { id: 'instagram', label: 'Auf Instagram' },
+    { id: 'zeitung', label: 'In der Zeitung' },
+    { id: 'schnupper', label: 'Beim Schnuppertraining' },
+    { id: 'video', label: 'Mit einem Kurzvideo von Sport!Klasse-Kindern' },
+    { id: 'anderes', label: 'Anders' }
   ]
 };
 </script>
@@ -128,6 +143,8 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 .chip{min-height:48px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 16px/1.2 var(--t);padding:10px 16px;cursor:pointer;touch-action:manipulation}
 .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
+.cg{font:700 13px/1.2 var(--t);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 0 -8px}
+.cg+.chips{margin-top:14px}
 label.lbl{display:block;font-weight:700;margin:22px 0 6px}
 textarea,input.txt{width:100%;font:16px/1.4 var(--t);padding:12px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
 textarea{resize:vertical}
@@ -195,6 +212,7 @@ select{font:16px var(--t);min-height:48px;padding:8px 14px;border-radius:999px;b
 .panel{background:var(--card);border-radius:20px;padding:18px 20px 14px;margin-bottom:16px;box-shadow:var(--sh)}
 .panel h2{font-size:20px;margin:0 0 4px}
 .panel .hint{margin:0 0 10px}
+.panel h2.sub{font-size:17px;margin:18px 0 2px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:6px 0 4px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
 .a .row{grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.4em;font-size:15px;margin:9px 0}
@@ -271,7 +289,11 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       <div class="kpis" id="a-kpis"></div>
       <div class="grid2">
         <section class="panel"><h2>Was war vorher bekannt?</h2><p class="hint">Anteil der Eltern je Fakt, sortiert vom unbekanntesten.</p><div class="legend"><span><i style="background:var(--blue)"></i>Wusste ich vorher</span><span><i style="background:var(--green)"></i>Neu für mich</span></div><div id="a-fakten"></div></section>
-        <section class="panel"><h2>Wo erfahren – wo gesucht?</h2><p class="hint">Große Lücke heißt: Eltern suchen dort, wir sind dort noch zu wenig präsent.</p><div class="legend"><span><i style="background:var(--blue)"></i>Erfahren über</span><span><i style="background:var(--green)"></i>Gesucht bei</span></div><div id="a-wege"></div><p class="hint" id="a-mund"></p></section>
+        <section class="panel"><h2>Wo erfahren – wo gewünscht?</h2><p class="hint">Große Lücke heißt: Eltern wünschen sich Infos dort, wo wir noch zu wenig präsent sind.</p><div class="legend"><span><i style="background:var(--blue)"></i>Erfahren über</span><span><i style="background:var(--green)"></i>Gewünscht</span></div><div id="a-wege"></div><p class="hint" id="a-mund"></p></section>
+      </div>
+      <div class="grid2">
+        <section class="panel"><h2>Wer macht Eltern auf uns aufmerksam?</h2><p class="hint">Erster Kontakt zeigt, welcher Weg Eltern zu uns bringt. Insgesamt zeigt, was später dazukommt.</p><div class="legend"><span><i style="background:var(--blue)"></i>Erster Kontakt</span><span><i style="background:var(--green)"></i>Insgesamt genannt</span></div><div id="a-erst"></div></section>
+        <section class="panel"><h2>Wann und über welchen Hebel?</h2><p class="hint">Wann Eltern zum ersten Mal von der Sport!Klasse gehört haben.</p><div id="a-wann"></div><h2 class="sub">Anteil der Eltern je Hebel</h2><p class="hint">Mindestens ein Weg aus dieser Gruppe genannt.</p><div id="a-gruppen"></div></section>
       </div>
       <section class="panel"><h2>Was kommt über welchen Weg an?</h2><p class="hint">Anteil, der den Fakt vorher kannte – nach Informationsweg. Nur Wege mit mindestens 3 Antworten.</p><div class="scroll"><table class="heat" id="a-heat"></table></div></section>
       <div class="grid2">
@@ -1477,12 +1499,14 @@ const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const META = {
   fakten: Object.fromEntries(C.fakten.map(f => [f.id, f.kurz])),
   kanaele: Object.fromEntries(C.kanaele.map(k => [k.id, k.label])),
-  wunsch: Object.fromEntries(C.wunsch.map(w => [w.id, w.label]))
+  wunsch: Object.fromEntries(C.wunsch.map(w => [w.id, w.label])),
+  wann: Object.fromEntries(C.wann.map(w => [w.id, w.label])),
+  gruppe: Object.fromEntries(C.kanaele.filter(k => k.gruppe).map(k => [k.id, k.gruppe]))
 };
 
 /* Auswertung – identisch mit auswerten() in Code.gs */
-function auswerten(zeilen, anlass) {
-  const res = { ok: true, anlass, n: 0, summeBekannt: 0, fakten: {}, kanaele: {}, wunsch: {}, kreuz: {}, anlaesse: [] };
+function auswerten(zeilen, anlass, gruppe) {
+  const res = { ok: true, anlass, n: 0, summeBekannt: 0, fakten: {}, kanaele: {}, wunsch: {}, kreuz: {}, erst: {}, wann: {}, gruppen: {}, anlaesse: [] };
   const je = {};
   zeilen.forEach(r => {
     const a = je[r.anlass] = je[r.anlass] || { anlass: r.anlass, n: 0, bekannt: 0, gefragt: 0, erstmals: 0 };
@@ -1499,6 +1523,11 @@ function auswerten(zeilen, anlass) {
       r.bekannt.forEach(f => { x[f] = (x[f] || 0) + 1; });
     });
     r.wunsch.forEach(w => { res.wunsch[w] = (res.wunsch[w] || 0) + 1; });
+    if (r.erst) res.erst[r.erst] = (res.erst[r.erst] || 0) + 1;
+    if (r.wann) res.wann[r.wann] = (res.wann[r.wann] || 0) + 1;
+    const gs = {};
+    r.kanaele.forEach(k => { if (gruppe && gruppe[k]) gs[gruppe[k]] = 1; });
+    Object.keys(gs).forEach(g => { res.gruppen[g] = (res.gruppen[g] || 0) + 1; });
   });
   res.anlaesse = Object.keys(je).map(k => je[k]);
   return res;
@@ -1507,8 +1536,9 @@ function auswerten(zeilen, anlass) {
 /* Beispieldaten (nur Demo-Modus) */
 const zufall = seed => { let s = seed; return () => (s = s * 16807 % 2147483647) / 2147483647; };
 const P_F = [.72, .4, .3, .45, .38, .22, .35, .18, .2, .5];
-const P_K = { grundschule: .2, verein: .26, eltern: .42, geschwister: .2, homepage: .3, social: .16, presse: .1, infoabend: .28, flyer: .1 };
-const P_W = { grundschule: .5, verein: .36, homepage: .46, social: .42, presse: .08, infoabend: .3, flyer: .14, anderes: .04 };
+const P_K = { sportlehrkraft: .14, grundschule: .16, verein: .24, sportklasse: .3, schule: .2, bekannte: .3, infoabend: .28, homepage: .3, instagram: .16, zeitung: .07, norfbach: .1, radio: .03 };
+const P_W = { sportlehrkraft: .34, grundschule: .38, verein: .32, sportklasse: .3, infoabend: .28, homepage: .44, instagram: .36, zeitung: .06, schnupper: .4, video: .3, anderes: .03 };
+const P_WANN = [['frueh', .3], ['sommer', .25], ['herbst', .35], ['heute', .1]];
 const TEXTE = ['Wie viele Plätze hat die Sport!Klasse?', 'Gibt es ein Probetraining?', 'Wie läuft das mit Fehlzeiten bei Wettkämpfen?', 'Kann mein Kind auch ohne Verein in die Sport!Klasse?'];
 function beispiel(anlass, n, seed, plus) {
   const r = zufall(seed), out = [];
@@ -1518,7 +1548,10 @@ function beispiel(anlass, n, seed, plus) {
     const hilft = (kan.includes('homepage') ? .15 : 0) + (kan.includes('infoabend') ? .2 : 0) + plus - (kan[0] === 'erstmals' ? .3 : 0);
     const bekannt = [], neu = [];
     C.fakten.forEach((f, j) => (r() < P_F[j % P_F.length] + hilft ? bekannt : neu).push(f.id));
-    out.push({ anlass, bekannt, neu, kanaele: kan, wunsch: Object.keys(P_W).filter(k => r() < P_W[k]), text: r() < .12 ? TEXTE[Math.floor(r() * TEXTE.length)] : '' });
+    const erst = kan[0] === 'erstmals' ? 'erstmals' : kan[Math.floor(r() * kan.length)];
+    let wann = 'heute';
+    if (erst !== 'erstmals') { let x = r() * .9; wann = P_WANN.find(w => (x -= w[1]) < 0)?.[0] || 'herbst'; }
+    out.push({ anlass, bekannt, neu, kanaele: kan, erst, wann, wunsch: Object.keys(P_W).filter(k => r() < P_W[k]), text: r() < .12 ? TEXTE[Math.floor(r() * TEXTE.length)] : '' });
   }
   return out;
 }
@@ -1528,7 +1561,7 @@ const demoZeilen = () => [...beispiel(C.anlass, 41, 7, 0), ...beispiel(VORJAHR, 
 
 async function statistik(anlass, key) {
   if (DEMO) {
-    const z = demoZeilen(), s = auswerten(z, anlass);
+    const z = demoZeilen(), s = auswerten(z, anlass, META.gruppe);
     if (!key) return { ok: true, anlass: s.anlass, n: s.n, summeBekannt: s.summeBekannt, fakten: s.fakten, kanaele: s.kanaele };
     s.texte = z.filter(x => x.anlass === anlass && x.text).map(x => x.text);
     return s;
@@ -1554,7 +1587,8 @@ async function senden() {
 }
 
 /* ---------- Eltern ---------- */
-const neuerLauf = () => ({ schritt: 0, antw: {}, kan: new Set(), wun: new Set(), t0: 0, stats: null, bekannt: [] });
+const neuerLauf = () => ({ schritt: 0, antw: {}, kan: new Set(), wun: new Set(), erst: '', wann: '', t0: 0, stats: null, bekannt: [] });
+const KAN = N + 1, ERST = N + 2, WANN = N + 3, WUN = N + 4, ZIEL = N + 5;   // Schritte nach den Fakten
 let S = neuerLauf();
 const stage = $('#stage');
 const STUFEN = ['Neu am Start', 'Gut aufgewärmt', 'Im Training', 'Fast im Kader', 'Kader-Niveau'];
@@ -1568,7 +1602,7 @@ function bahn() {
   $('#hurdles').innerHTML = C.fakten.map((f, i) => `<span class="hurdle${i < k ? ' done' : ''}" style="left:${START + i * ABST}px">${i < k ? HAKEN : ''}${HUERDE}</span>`).join('');
   const ziel = START + N * ABST - 40;
   $('#finish').style.left = ziel + 'px';
-  $('#course').style.transform = `translateX(${S.schritt > N + 2 ? LAEUFER - ziel : -k * ABST}px)`;
+  $('#course').style.transform = `translateX(${S.schritt >= ZIEL ? LAEUFER - ziel : -k * ABST}px)`;
   if (S.sprung && !ruhig) { const r = $('#runner'); r.classList.remove('hop'); void r.offsetWidth; r.classList.add('hop'); }
   S.sprung = false;
 }
@@ -1589,6 +1623,8 @@ function beleg(id, a) {
   return `<p class="proof"><b>${p} %</b><span>${a === 'ja' ? 'der Eltern wussten das auch vorher.' : 'der Eltern war das bisher auch neu.'}</span></p>`;
 }
 const chips = (liste, set, grp) => liste.map(x => `<button type="button" class="chip" data-grp="${grp}" data-id="${esc(x.id)}" aria-pressed="${set.has(x.id)}">${esc(x.label)}</button>`).join('');
+const gruppiert = (liste, set, grp) => Object.keys(C.gruppen).map(g => `<p class="cg">${esc(C.gruppen[g])}</p><div class="chips">${chips(liste.filter(x => x.gruppe === g), set, grp)}</div>`).join('') +
+  `<p class="cg">Sonst</p><div class="chips">${chips(liste.filter(x => !x.gruppe), set, grp)}</div>`;
 const meter = (txt, anteil) => `<div class="meter"><span>${txt}</span><span class="bar"><i style="width:${anteil}%"></i></span></div>`;
 function konfetti() {
   if (ruhig) return '';
@@ -1612,10 +1648,14 @@ function eltern() {
       <article class="fact${a ? ' open' : ''}"><p class="q">Wussten Sie schon?</p><p class="hook">${esc(f.hook)}</p><h2 class="ftext">${esc(f.text)}</h2>${unten}</article>
       ${a ? `<button class="btn primary wide" data-act="weiter">${s < N ? 'Nächste Hürde' : 'Auf zur Zielgeraden'}</button>` : ''}`);
   }
-  if (s === N + 1) return zeige(`${meter('Zielgerade', 100)}<h2 class="mid">Wie haben Sie von unserer Sportförderung erfahren?</h2>
-    <p class="hint">Mehrfachauswahl möglich</p><div class="chips">${chips(C.kanaele, S.kan, 'kan')}</div>
+  if (s === KAN) return zeige(`${meter('Zielgerade', 100)}<h2 class="mid">Wie haben Sie von unserer Sportförderung erfahren?</h2>
+    <p class="hint">Alles antippen, was passt</p>${gruppiert(C.kanaele, S.kan, 'kan')}
     <button class="btn primary wide" data-act="weiter" id="kan-weiter"${S.kan.size ? '' : ' disabled'}>Weiter</button>`);
-  if (s === N + 2) return zeige(`${meter('Letzte Frage', 100)}<h2 class="mid">Wo hätten Sie Infos zur Sport!Klasse am ehesten gesucht?</h2>
+  if (s === ERST) return zeige(`${meter('Zielgerade', 100)}<h2 class="mid">Und wo haben Sie zuerst von uns gehört?</h2>
+    <p class="hint">Bitte eins antippen</p><div class="chips">${chips(C.kanaele.filter(k => S.kan.has(k.id)), new Set([S.erst]), 'erst')}</div>`);
+  if (s === WANN) return zeige(`${meter('Fast im Ziel', 100)}<h2 class="mid">Wann haben Sie zum ersten Mal von der Sport!Klasse gehört?</h2>
+    <p class="hint">Bitte eins antippen</p><div class="chips">${chips(C.wann, new Set([S.wann]), 'wann')}</div>`);
+  if (s === WUN) return zeige(`${meter('Letzte Frage', 100)}<h2 class="mid">Wie möchten Sie über die Sport!Klasse informiert werden?</h2>
     <p class="hint">Mehrfachauswahl möglich</p><div class="chips">${chips(C.wunsch, S.wun, 'wun')}</div>
     <label class="lbl" for="sc-text">Was möchten Sie noch wissen? <span class="hint">(optional)</span></label>
     <textarea id="sc-text" rows="3" maxlength="500"></textarea>
@@ -1633,10 +1673,27 @@ function eltern() {
     <button class="btn wide" data-act="neu">Neu starten für die nächste Person</button>`);
 }
 
+/* Nächster Schritt; Erstkontakt und Zeitpunkt entfallen, wenn sie sich aus der Auswahl ergeben */
+function weiter() {
+  S.schritt++;
+  if (S.schritt !== ERST) return;
+  if (S.kan.has('erstmals')) { S.erst = 'erstmals'; S.wann = 'heute'; S.schritt = WUN; }
+  else if (S.kan.size === 1) { S.erst = [...S.kan][0]; S.schritt = WANN; }
+  else if (!S.kan.has(S.erst)) S.erst = '';
+}
+
 stage.addEventListener('click', e => {
   const chip = e.target.closest('.chip');
   if (chip) {
-    const set = chip.dataset.grp === 'kan' ? S.kan : S.wun, id = chip.dataset.id;
+    const grp = chip.dataset.grp, id = chip.dataset.id;
+    if (grp === 'erst' || grp === 'wann') {           // Einfachauswahl: antippen und weiter
+      if (S.tippt) return;
+      S[grp] = id; S.tippt = true;
+      stage.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.id === id));
+      setTimeout(() => { S.tippt = false; weiter(); eltern(); }, ruhig ? 0 : 260);
+      return;
+    }
+    const set = grp === 'kan' ? S.kan : S.wun;
     if (set.has(id)) set.delete(id);
     else if (id === 'erstmals') { set.clear(); set.add(id); }
     else { set.delete('erstmals'); set.add(id); }
@@ -1653,16 +1710,16 @@ stage.addEventListener('click', e => {
   } else if (act === 'ja' || act === 'nein') {
     S.antw[C.fakten[S.schritt - 1].id] = act; S.sprung = true;
   } else if (act === 'weiter') {
-    S.schritt++;
+    weiter();
   } else if (act === 'senden') {
     S.bekannt = C.fakten.filter(f => S.antw[f.id] === 'ja').map(f => f.id);
     const p = { anlass: C.anlass, bekannt: S.bekannt, neu: C.fakten.filter(f => S.antw[f.id] === 'nein').map(f => f.id),
-      kanaele: [...S.kan], wunsch: [...S.wun], text: $('#sc-text').value.trim().slice(0, 500),
+      kanaele: [...S.kan], erst: S.erst, wann: S.wann, wunsch: [...S.wun], text: $('#sc-text').value.trim().slice(0, 500),
       dauer: Math.round((Date.now() - S.t0) / 1000), hp: $('#sc-hp').value, meta: META };
     const key = DEMO ? 'sc-demo' : 'sc-queue';
     const l = st.get(key, []); l.push(p); st.set(key, l);
     senden();
-    S.schritt = N + 3;
+    S.schritt = ZIEL;
   } else if (act === 'neu') {
     S = neuerLauf();
   }
@@ -1733,6 +1790,8 @@ async function team() {
   const fakt = C.fakten.map(f => { const v = s.fakten[f.id] || { bekannt: 0, neu: 0 }; const g = v.bekannt + v.neu; return { f, b: pct(v.bekannt, g), neu: pct(v.neu, g), g }; }).sort((a, b) => a.b - b.b);
   const wege = C.wunsch.filter(w => C.kanaele.some(k => k.id === w.id) && w.id !== 'anderes')
     .map(w => ({ id: w.id, l: lab(C.kanaele, w.id), e: pct(s.kanaele[w.id] || 0, n), g: pct(s.wunsch[w.id] || 0, n) })).sort((a, b) => (b.g - b.e) - (a.g - a.e));
+  const nurWunsch = C.wunsch.filter(w => !C.kanaele.some(k => k.id === w.id) && w.id !== 'anderes')
+    .map(w => ({ id: w.id, l: w.label.replace(/^(Beim|Mit einem|Über die|Über den|Auf der|Auf|Am|Im|In der) /, ''), g: pct(s.wunsch[w.id] || 0, n) })).sort((a, b) => b.g - a.g);
   $('#a-title').textContent = n ? `Am wenigsten bekannt: ${fakt[0].f.kurz} – ${fakt[0].neu} % war das neu.` : 'Noch keine Antworten für „' + s.anlass + '“.';
   const luecke = wege[0];
   $('#a-kpis').innerHTML = [
@@ -1742,9 +1801,14 @@ async function team() {
     [luecke && n ? '+' + (luecke.g - luecke.e) : '–', luecke && n ? 'Prozentpunkte Lücke bei „' + esc(luecke.l) + '“' : 'größte Lücke']
   ].map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
   $('#a-fakten').innerHTML = fakt.map(o => `<div class="row"><span class="rl">${esc(o.f.kurz)}</span><span class="rt"><i style="width:${o.b}%"></i><i style="width:${o.g ? 100 - o.b : 0}%"></i></span><span class="rv">${o.b} % bek.</span></div>`).join('');
-  $('#a-wege').innerHTML = wege.map(w => `<div class="row pair"><span class="rl">${esc(w.l)}</span><span><span class="rt"><i style="width:${w.e}%"></i></span><span class="rt g"><i style="width:${w.g}%"></i></span></span><span class="rv">${w.e} %<br>${w.g} %</span></div>`).join('');
+  const paar = (l, e, g) => `<div class="row pair"><span class="rl">${esc(l)}</span><span><span class="rt"><i style="width:${e || 0}%"></i></span><span class="rt g"><i style="width:${g}%"></i></span></span><span class="rv">${e == null ? '–' : e + ' %'}<br>${g} %</span></div>`;
+  $('#a-wege').innerHTML = wege.map(w => paar(w.l, w.e, w.g)).join('') + nurWunsch.map(w => paar(w.l + ' (neues Angebot)', null, w.g)).join('');
   const mund = C.kanaele.filter(k => !C.wunsch.some(w => w.id === k.id) && k.id !== 'erstmals');
-  $('#a-mund').textContent = 'Ohne eigenes Angebot: ' + mund.map(k => `${k.label} ${pct(s.kanaele[k.id] || 0, n)} %`).join(' · ');
+  $('#a-mund').textContent = 'Nur als Weg abgefragt: ' + mund.map(k => `${k.label} ${pct(s.kanaele[k.id] || 0, n)} %`).join(' · ');
+  const erst = C.kanaele.map(k => ({ l: k.label, e: pct((s.erst || {})[k.id] || 0, n), g: pct(s.kanaele[k.id] || 0, n) })).filter(x => x.e || x.g).sort((a, b) => b.e - a.e || b.g - a.g);
+  $('#a-erst').innerHTML = erst.map(x => paar(x.l, x.e, x.g)).join('') || '<p class="hint">Noch keine Antworten.</p>';
+  $('#a-wann').innerHTML = C.wann.map(w => zeile(w.label, pct((s.wann || {})[w.id] || 0, n))).join('');
+  $('#a-gruppen').innerHTML = Object.keys(C.gruppen).map(g => ({ l: C.gruppen[g], p: pct((s.gruppen || {})[g] || 0, n) })).sort((a, b) => b.p - a.p).map(x => zeile(x.l, x.p)).join('');
   const zeilenH = [{ l: 'Alle Eltern', n, x: Object.fromEntries(C.fakten.map(f => [f.id, (s.fakten[f.id] || {}).bekannt || 0])) },
     ...C.kanaele.filter(k => ((s.kreuz || {})[k.id] || {})._n >= 3).map(k => ({ l: k.label, n: s.kreuz[k.id]._n, x: s.kreuz[k.id] })).sort((a, b) => b.n - a.n)];
   const zelle = p => `<td class="num" style="background:color-mix(in srgb,#4fae98 ${Math.round(p * .9)}%,var(--card));color:${p >= 80 ? '#fff' : 'var(--ink)'}">${p} %</td>`;
@@ -1777,7 +1841,10 @@ $('#a-copy').addEventListener('click', () => {
     `Am wenigsten bekannt: ${fakt.slice(0, 3).map(x => `${x.l} (${x.b} %)`).join(', ')}`,
     `Am bekanntesten: ${fakt[fakt.length - 1].l} (${fakt[fakt.length - 1].b} %)`,
     `Häufigste Wege: ${kan.map(x => `${x.l} (${x.p} %)`).join(', ')}`,
-    w ? `Größte Lücke: ${w.g} % hätten bei „${w.l}“ gesucht, erfahren haben dort ${w.e} %.` : '',
+    (() => { const e = C.kanaele.map(k => ({ l: k.label, p: pct((s.erst || {})[k.id] || 0, n) })).sort((a, b) => b.p - a.p).slice(0, 3); return `Erster Kontakt meist über: ${e.map(x => `${x.l} (${x.p} %)`).join(', ')}`; })(),
+    `Zum ersten Mal gehört: ${C.wann.map(w => `${w.label} ${pct((s.wann || {})[w.id] || 0, n)} %`).join(' · ')}`,
+    `Je Hebel: ${Object.keys(C.gruppen).map(g => `${C.gruppen[g]} ${pct((s.gruppen || {})[g] || 0, n)} %`).join(' · ')}`,
+    w ? `Größte Lücke: ${w.g} % wünschen sich Infos über „${w.l}“, erfahren haben dort ${w.e} %.` : '',
     `Heute zum ersten Mal gehört: ${pct(s.kanaele.erstmals || 0, n)} %`].filter(Boolean).join('\n');
   const out = $('#a-out');
   const zeigen = () => { out.hidden = false; out.value = txt; out.select(); };

@@ -1962,7 +1962,7 @@ async function team() {
     [n ? de(s.summeBekannt / n) + ' / ' + N : '–', 'Fakten im Schnitt bekannt'],
     [pct(s.kanaele.erstmals || 0, n) + ' %', 'heute zum ersten Mal gehört'],
     ia ? [pct(ia.werte[FR.interesse.optionen[0].id] || 0, ia.n) + ' %', esc(FR.interesse.kurz) + ': ' + esc(FR.interesse.optionen[0].label)] : null,
-    [luecke && n ? '+' + (luecke.g - luecke.e) : '–', luecke && n ? 'Prozentpunkte Lücke bei „' + esc(luecke.l) + '“' : 'größte Lücke']
+    [luecke && n && luecke.g > luecke.e ? '+' + (luecke.g - luecke.e) : '–', luecke && n && luecke.g > luecke.e ? 'Prozentpunkte Lücke bei „' + esc(luecke.l) + '“' : 'größte Lücke']
   ].filter(Boolean).map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
   $('#a-fakten').innerHTML = fakt.map(o => `<div class="row"><span class="rl">${esc(o.f.kurz)}</span><span class="rt"><i style="width:${o.b}%"></i><i style="width:${o.g ? o.neu : 0}%"></i><i style="width:${o.g ? o.u : 0}%"></i></span><span class="rv">${o.b} % bek.</span></div>`).join('');
   const paar = (l, e, g) => `<div class="row pair"><span class="rl">${esc(l)}</span><span><span class="rt"><i style="width:${e || 0}%"></i></span><span class="rt g"><i style="width:${g}%"></i></span></span><span class="rv">${e == null ? '–' : e + ' %'}<br>${g} %</span></div>`;
@@ -2016,7 +2016,7 @@ $('#a-copy').addEventListener('click', () => {
     (() => { const e = C.kanaele.map(k => ({ l: k.label, p: pct((s.erst || {})[k.id] || 0, n) })).sort((a, b) => b.p - a.p).slice(0, 3); return `Erster Kontakt meist über: ${e.map(x => `${x.l} (${x.p} %)`).join(', ')}`; })(),
     `Zum ersten Mal gehört: ${C.wann.map(x => `${x.label} ${pct((s.wann || {})[x.id] || 0, n)} %`).join(' · ')}`,
     `Je Hebel: ${Object.keys(C.gruppen).map(g => `${C.gruppen[g]} ${pct((s.gruppen || {})[g] || 0, n)} %`).join(' · ')}`,
-    w ? `Größte Lücke: ${w.g} % wünschen sich Infos über „${w.l}“, erfahren haben dort ${w.e} %.` : '',
+    w && w.d > 0 ? `Größte Lücke: ${w.g} % wünschen sich Infos über „${w.l}“, erfahren haben dort ${w.e} %.` : '',
     `Heute zum ersten Mal gehört: ${pct(s.kanaele.erstmals || 0, n)} %`, ...fragen].filter(Boolean).join('\n');
   const out = $('#a-out');
   const zeigen = () => { out.hidden = false; out.value = txt; out.select(); };

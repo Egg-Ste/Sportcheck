@@ -202,7 +202,6 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .cg+.chips{margin-top:14px}
 .chips.stack{flex-direction:column;align-items:stretch}
 .chips.stack .chip{text-align:left;border-radius:18px;padding:12px 18px}
-.ghost{width:100%;margin-top:10px;min-height:48px;border-style:dashed;font-weight:600;color:var(--teal)}
 .qsub{font:800 21px/1.2 var(--d);margin:30px 0 4px;text-wrap:balance}
 .skala{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 6px}
 .chip.sk{padding:0;font:800 22px/1 var(--d);min-height:56px;border-radius:16px}
@@ -356,7 +355,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
       <textarea class="copyout" id="a-out" readonly hidden></textarea>
       <div class="kpis" id="a-kpis"></div>
       <div class="grid2">
-        <section class="panel"><h2>Was war vorher bekannt?</h2><p class="hint">Anteil der Eltern je Fakt, sortiert vom unbekanntesten.</p><div class="legend"><span><i style="background:var(--blue)"></i>Wusste ich vorher</span><span><i style="background:var(--green)"></i>Neu für mich</span><span><i style="background:var(--teal)"></i>Noch unklar</span></div><div id="a-fakten"></div></section>
+        <section class="panel"><h2>Was war vorher bekannt?</h2><p class="hint">Anteil der Eltern je Fakt, sortiert vom unbekanntesten.</p><div class="legend"><span><i style="background:var(--blue)"></i>Wusste ich vorher</span><span><i style="background:var(--green)"></i>Neu für mich</span></div><div id="a-fakten"></div></section>
         <section class="panel"><h2>Wo erfahren – wo gewünscht?</h2><p class="hint">Große Lücke heißt: Eltern wünschen sich Infos dort, wo wir noch zu wenig präsent sind.</p><div class="legend"><span><i style="background:var(--blue)"></i>Erfahren über</span><span><i style="background:var(--green)"></i>Gewünscht</span></div><div id="a-wege"></div><p class="hint" id="a-mund"></p></section>
       </div>
       <div class="grid2">
@@ -1649,7 +1648,7 @@ function beispiel(anlass, n, seed, plus) {
     if (!kan.length || r() < .07) kan = ['erstmals'];
     const hilft = (kan.includes('homepage') ? .15 : 0) + (kan.includes('infoabend') ? .2 : 0) + plus - (kan[0] === 'erstmals' ? .3 : 0);
     const bekannt = [], neu = [], unklar = [];
-    C.fakten.forEach((f, j) => { const x = r(); (x < P_F[j % P_F.length] + hilft ? bekannt : x > .9 ? unklar : neu).push(f.id); });
+    C.fakten.forEach((f, j) => (r() < P_F[j % P_F.length] + hilft ? bekannt : neu).push(f.id));
     const erst = kan[0] === 'erstmals' ? 'erstmals' : kan[Math.floor(r() * kan.length)];
     let wann = 'heute';
     if (erst !== 'erstmals') { let x = r() * .9; wann = P_WANN.find(w => (x -= w[1]) < 0)?.[0] || 'herbst'; }
@@ -1722,7 +1721,6 @@ function zeige(html) {
 function beleg(id, a) {
   const f = S.stats && S.stats.fakten[id];
   const n = f ? f.bekannt + f.neu + (f.unklar || 0) : 0;
-  if (a === 'unklar') return `<p class="proof">${n >= C.mindestAntworten ? `<b>${pct(f.unklar || 0, n)} %</b>` : ''}<span>${n >= C.mindestAntworten ? 'der Eltern ging es genauso. ' : ''}Fragen Sie uns gern direkt hier am Stand.</span></p>`;
   if (n < C.mindestAntworten) return '<p class="proof"><span>Sie gehören zu den Ersten, die mitmachen – danke!</span></p>';
   const p = a === 'ja' ? pct(f.bekannt, n) : pct(f.neu, n);
   return `<p class="proof"><b>${p} %</b><span>${a === 'ja' ? 'der Eltern wussten das auch vorher.' : 'der Eltern war das bisher auch neu.'}</span></p>`;
@@ -1789,7 +1787,7 @@ function eltern() {
   if (s <= N) {
     const f = C.fakten[s - 1], a = S.antw[f.id];
     const unten = a ? `<div class="more"><p>${esc(f.mehr)}</p>${beleg(f.id, a)}</div>`
-      : '<div class="duo"><button class="btn" data-act="ja">Wusste ich vorher</button><button class="btn primary" data-act="nein">Neu für mich</button></div><button class="btn ghost" data-act="unklar">Ist mir noch unklar</button>';
+      : '<div class="duo"><button class="btn" data-act="ja">Wusste ich vorher</button><button class="btn primary" data-act="nein">Neu für mich</button></div>';
     return zeige(`${meter(`Hürde ${s} von ${N}`, Math.round(100 * (s - 1 + (a ? 1 : 0)) / N))}
       <article class="fact${a ? ' open' : ''}"><p class="q">Wussten Sie schon?</p><p class="hook">${esc(f.hook)}</p><h2 class="ftext">${esc(f.text)}</h2>${unten}</article>
       ${a ? `<button class="btn primary wide" data-act="weiter">${s < N ? 'Nächste Hürde' : 'Auf zur Zielgeraden'}</button>` : ''}`);
@@ -1800,14 +1798,14 @@ function eltern() {
       : autoWeiter(ids, s) ? '' : `<button class="btn primary wide" data-act="weiter" id="seite-weiter"${ids.includes('wege') && !S.kan.size ? ' disabled' : ''}>Weiter</button>`;
     return zeige(`${meter('Zielgerade', Math.round(100 * (s - N) / P))}${ids.map((id, i) => teil(id, i === 0)).join('')}${knopf}`);
   }
-  const k = S.bekannt.length, u = C.fakten.filter(f => S.antw[f.id] === 'unklar').length;
+  const k = S.bekannt.length;
   const schnitt = S.stats && S.stats.n >= C.mindestAntworten ? ` Im Schnitt kannten Eltern ${de(S.stats.summeBekannt / S.stats.n)}.` : '';
   zeige(`${konfetti()}
     <div class="bib"><div class="bib-top">Sport<b>!</b>Check · Ihre Startnummer</div><i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i><i class="pin p4"></i>
       <p class="bibnum">${k}/${N}</p><h2 class="level">${esc(stufe(k))}</h2>
       <img src="${LOGO_SK}" alt="Sport!Klasse Gymnasium Norf"></div>
     <p class="lead center">Sie kannten ${k} von ${N} Fakten.${schnitt} Jetzt kennen Sie alle ${N}.</p>
-    <div class="cta"><h3>${esc(C.abschlussTitel)}</h3>${u ? `<p><b>Zu ${u === 1 ? 'einem Punkt' : u + ' Punkten'} hatten Sie noch Fragen</b> – sprechen Sie uns gern direkt an.</p>` : ''}<p>${esc(C.abschluss)}</p>
+    <div class="cta"><h3>${esc(C.abschlussTitel)}</h3><p>${esc(C.abschluss)}</p>
       ${/^https:\/\//.test(C.mehrUrl) ? `<a class="btn primary" href="${esc(C.mehrUrl)}" target="_blank" rel="noopener">Mehr zur Sportförderung</a>` : ''}</div>
     <button class="btn wide" data-act="neu">Neu starten für die nächste Person</button>`);
 }
@@ -1846,7 +1844,7 @@ stage.addEventListener('click', e => {
   if (act === 'start') {
     S.t0 = Date.now(); S.schritt = 1;
     statistik(C.anlass).then(x => { S.stats = x; }).catch(() => {});
-  } else if (act === 'ja' || act === 'nein' || act === 'unklar') {
+  } else if (act === 'ja' || act === 'nein') {
     S.antw[C.fakten[S.schritt - 1].id] = act; S.sprung = true;
   } else if (act === 'weiter') {
     weiter();
@@ -2002,7 +2000,6 @@ $('#a-copy').addEventListener('click', () => {
   const fakt = C.fakten.map(f => { const v = s.fakten[f.id] || { bekannt: 0, neu: 0, unklar: 0 }; const g = v.bekannt + v.neu + (v.unklar || 0); return { l: f.kurz, b: pct(v.bekannt, g), u: pct(v.unklar || 0, g) }; }).sort((a, b) => a.b - b.b);
   const kan = C.kanaele.map(k => ({ l: k.label, p: pct(s.kanaele[k.id] || 0, n) })).sort((a, b) => b.p - a.p).slice(0, 3);
   const w = C.wunsch.filter(x => C.kanaele.some(k => k.id === x.id) && x.id !== 'anderes').map(x => ({ l: lab(C.kanaele, x.id), d: pct(s.wunsch[x.id] || 0, n) - pct(s.kanaele[x.id] || 0, n), g: pct(s.wunsch[x.id] || 0, n), e: pct(s.kanaele[x.id] || 0, n) })).sort((a, b) => b.d - a.d)[0];
-  const unklar = fakt.slice().sort((a, b) => b.u - a.u)[0];
   const fragen = (C.fragen || []).map(q => {
     const f = fr[q.id] || leerF();
     if (!f.n) return '';
@@ -2015,7 +2012,6 @@ $('#a-copy').addEventListener('click', () => {
     `Im Schnitt bekannt: ${de(s.summeBekannt / n)} von ${N} Fakten`,
     `Am wenigsten bekannt: ${fakt.slice(0, 3).map(x => `${x.l} (${x.b} %)`).join(', ')}`,
     `Am bekanntesten: ${fakt[fakt.length - 1].l} (${fakt[fakt.length - 1].b} %)`,
-    unklar && unklar.u ? `Am häufigsten noch unklar: ${unklar.l} (${unklar.u} %)` : '',
     `Häufigste Wege: ${kan.map(x => `${x.l} (${x.p} %)`).join(', ')}`,
     (() => { const e = C.kanaele.map(k => ({ l: k.label, p: pct((s.erst || {})[k.id] || 0, n) })).sort((a, b) => b.p - a.p).slice(0, 3); return `Erster Kontakt meist über: ${e.map(x => `${x.l} (${x.p} %)`).join(', ')}`; })(),
     `Zum ersten Mal gehört: ${C.wann.map(x => `${x.label} ${pct((s.wann || {})[x.id] || 0, n)} %`).join(' · ')}`,

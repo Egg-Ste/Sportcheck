@@ -44,7 +44,7 @@ window.SC = {
     { id: 'sportklasse', label: 'Familien der Sport!Klasse', gruppe: 'familien' },
     { id: 'schule', label: 'Andere Familien unserer Schule', gruppe: 'familien' },
     { id: 'bekannte', label: 'Bekannte, andere Eltern', gruppe: 'familien' },
-    { id: 'infoabend', label: 'Elterninfoabend', gruppe: 'direkt' },
+    { id: 'infoabend', label: 'Informationsabend neue Klasse 5', gruppe: 'direkt' },
     { id: 'homepage', label: 'Schulhomepage', gruppe: 'direkt' },
     { id: 'instagram', label: 'Instagram', gruppe: 'direkt' },
     { id: 'zeitung', label: 'NGZ / Rheinische Post', gruppe: 'presse' },
@@ -58,7 +58,7 @@ window.SC = {
   gruppenEltern: {
     partner: { label: 'Über die Grundschule oder einen Sportverein' },
     familien: { label: 'Über Familien, Freunde oder Bekannte' },
-    direkt: { label: 'Direkt über die Schule', info: 'Infoabend, Homepage, Instagram' },
+    direkt: { label: 'Direkt über die Schule', info: 'Informationsabend, Homepage, Instagram' },
     presse: { label: 'Über Zeitung oder Radio' }
   },
   wann: [
@@ -73,7 +73,7 @@ window.SC = {
     { id: 'grundschule', label: 'Über die Grundschule (Elternbrief, Aushang)', gruppe: 'gs' },
     { id: 'verein', label: 'Über den Sportverein' },
     { id: 'sportklasse', label: 'Im Gespräch mit Sport!Klasse-Familien' },
-    { id: 'infoabend', label: 'Am Elterninfoabend', gruppe: 'termin' },
+    { id: 'infoabend', label: 'Am Informationsabend neue Klasse 5', gruppe: 'termin' },
     { id: 'schnupper', label: 'Beim Schnuppertraining', gruppe: 'termin' },
     { id: 'homepage', label: 'Auf der Schulhomepage', gruppe: 'online' },
     { id: 'instagram', label: 'Auf Instagram', gruppe: 'online' },
@@ -83,13 +83,13 @@ window.SC = {
   ],
   wunschGruppen: {
     gs: { label: 'Über die Grundschule' },
-    termin: { label: 'Bei einer Veranstaltung', info: 'Infoabend, Schnuppertraining' },
+    termin: { label: 'Bei einer Veranstaltung', info: 'Informationsabend, Schnuppertraining' },
     online: { label: 'Online', info: 'Homepage, Instagram, Kurzvideo' }
   },
   // Weitere Fragen. typ: eins | mehr | skala (1–5) | raster. wenn = nur zeigen, wenn eine frühere Antwort passt.
   // Neue Fragen einfach ergänzen – Google-Tabelle und Auswertung passen sich selbst an. IDs nie ändern.
   fragen: [
-    { id: 'abend', typ: 'eins', kurz: 'Elterninfoabend', titel: 'Waren Sie beim Elterninfoabend unserer Schule?', optionen: [
+    { id: 'abend', typ: 'eins', kurz: 'Informationsabend neue Klasse 5', titel: 'Waren Sie beim Informationsabend neue Klasse 5?', optionen: [
       { id: 'praes', label: 'Ja, und die Präsentation zur Sportförderung habe ich gesehen' },
       { id: 'ohne', label: 'Ja, aber an die Präsentation erinnere ich mich nicht' },
       { id: 'nein', label: 'Nein' }] },
@@ -109,7 +109,7 @@ window.SC = {
       { id: 'erfolge', label: 'Erfolge älterer Leistungssportlerinnen und -sportler' },
       { id: 'alltag', label: 'Alltag in der Sport!Klasse 5/6 (Athletik-AG, Teambuilding, Klassenfahrt)' },
       { id: 'partner', label: 'Kooperationspartner und Vereine' },
-      { id: 'termine', label: 'Termine (Infoabend, Sichtung, Tag der offenen Tür)' }] },
+      { id: 'termine', label: 'Termine (Informationsabend, Sichtung, Tag der offenen Tür)' }] },
     { id: 'erfolg', typ: 'skala', kurz: 'Erfolgsberichte wichtig', titel: 'Wie wichtig sind Berichte über erfolgreiche Sportlerinnen und Sportler für Ihr Interesse?', links: 'unwichtig', rechts: 'sehr wichtig' },
     { id: 'stand', typ: 'skala', kurz: 'Stand hilfreich', titel: 'Wie hilfreich waren die Informationen heute am Stand?', links: 'gar nicht hilfreich', rechts: 'sehr hilfreich' },
     { id: 'fehlt', typ: 'mehr', kurz: 'Bisher gefehlt', titel: 'Welche Informationen haben Ihnen bisher gefehlt?', optionen: [
@@ -128,7 +128,9 @@ window.SC = {
       { id: 'htc', label: 'HTC Neuss' }, { id: 'neusser_rv', label: 'Neusser Ruderverein' }, { id: 'dormagen', label: 'TSV Bayer Dormagen' },
       { id: 'hoisten', label: 'DJK Germania Hoisten' }, { id: 'rheinkraft', label: 'DJK Rheinkraft Neuss' }, { id: 'grimlinghausen', label: 'SC Grimlinghausen' },
       { id: 'holzheim', label: 'Holzheimer SG' }, { id: 'gnadental', label: 'DJK Gnadental' }, { id: 'uedesheim', label: 'SV Uedesheim' },
-      { id: 'golf', label: 'Golfclub Hummelbachaue' }, { id: 'anderer', label: 'Anderer Verein' }] },
+      { id: 'golf', label: 'Golfclub Hummelbachaue' },
+      { id: 'anderer_neuss', label: 'Anderer Verein in Neuss' }, { id: 'anderer_dormagen', label: 'Anderer Verein in Dormagen' },
+      { id: 'anderer_duesseldorf', label: 'Anderer Verein in Düsseldorf' }, { id: 'anderer', label: 'Anderer Verein woanders' }] },
     { id: 'sportarten', typ: 'mehr', kurz: 'Sportart', titel: 'Welche Sportart?', wenn: { verein: ['leistung', 'freizeit'] }, optionen: [
       { id: 'fussball', label: 'Fußball' }, { id: 'handball', label: 'Handball' }, { id: 'basketball', label: 'Basketball' },
       { id: 'hockey', label: 'Hockey' }, { id: 'tennis', label: 'Tennis' }, { id: 'golf', label: 'Golf' },

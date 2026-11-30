@@ -27,7 +27,7 @@ window.SC = {
   fakten: [
     { id: 'f1', kurz: 'Sport!Klasse 5–10', hook: 'Klasse 5 bis 10', text: 'Die Sport!Klasse begleitet sportbegeisterte Kinder sechs Jahre lang – von Klasse 5 bis 10.', mehr: 'Für alle, die mehr Sport wollen: ob schon im Leistungssport oder einfach mit viel Bewegungsfreude.' },
     { id: 'f2', kurz: 'Athletik-AG 5/6', hook: 'Zweimal pro Woche', text: 'Athletik-AG: In Klasse 5 und 6 trainieren die Kinder zweimal pro Woche Athletik und Koordination.', mehr: 'Einmal im Monat steht außerdem Teambuilding auf dem Plan.' },
-    { id: 'f3', kurz: 'Motorik-AG 7/8', hook: 'Kanu, Boxen, Cheerleading', text: 'In Klasse 7 und 8 wechselt die Sportart – vom Kanu auf dem Sandhofsee bis zum Inline-Skaterhockey.', mehr: 'Die Motorik-AG bringt jede Woche eine Doppelstunde, teils mit externen Trainern: Sportabzeichen, Boxen, Tanz, Rudern, Calisthenics.' },
+    { id: 'f3', kurz: 'Motorik-AG 7/8', hook: 'Kanu, Boxen, Cheerleading', text: 'In Klasse 7 und 8 wechselt die Sportart – vom Kanu auf dem Sandhofsee bis zum Inline-Skaterhockey.', mehr: 'In der Motorik-AG gibt es jede Woche eine Doppelstunde, teils mit externen Trainern: Sportabzeichen, Boxen, Tanz, Rudern, Calisthenics.' },
     { id: 'f4', kurz: 'Olympiastützpunkt', hook: 'Olympiastützpunkt', text: 'Das Gymnasium Norf ist Partnerschule des Olympiastützpunkts Rheinland.', mehr: 'Das öffnet Türen zu Sportpsychologie, medizinischer Beratung, Karriereplanung und Sportstipendien.' },
     { id: 'f5', kurz: 'Top7, Top20 & Junioren', hook: 'Top7 · Top20 · Junioren', text: 'Bei uns lernen Sportlerinnen und Sportler aus Landes- und Bundeskadern, auch mit EM-Teilnahmen. Für sie gibt es eigene Förderstufen: Top7, Top20 und die Junioren.', mehr: 'Mit Freistellungen für Turniere und Trainingslager, optimiertem Stundenplan und persönlicher Beratung – bis zum Abitur.' },
     { id: 'f6', kurz: 'Schule & Wettkampf', hook: 'Wettkampf? Geplant.', text: 'Fehlzeiten durch Wettkämpfe werden im Voraus organisiert – mit festen Absprachen im Kollegium.', mehr: 'Ab Klasse 8 oder 9 beginnt die Anschlussförderung mit regelmäßigen Beratungsgesprächen und angepassten Stundenplänen.' },
@@ -54,6 +54,13 @@ window.SC = {
     { id: 'anderes', label: 'Anderes' }
   ],
   gruppen: { partner: 'Grundschule & Verein', familien: 'Familien & Bekannte', direkt: 'Direkt von der Schule', presse: 'Presse & Radio' },
+  // So sehen Eltern die Gruppen: erst Oberbegriff antippen, dann klappen die Details auf
+  gruppenEltern: {
+    partner: { label: 'Über die Grundschule oder einen Sportverein' },
+    familien: { label: 'Über Familien, Freunde oder Bekannte' },
+    direkt: { label: 'Direkt über die Schule', info: 'Infoabend, Homepage, Instagram' },
+    presse: { label: 'Über Zeitung oder Radio' }
+  },
   wann: [
     { id: 'frueh', label: 'Schon vor der 4. Klasse' },
     { id: 'sommer', label: 'Rund um die Sommerferien' },
@@ -62,18 +69,23 @@ window.SC = {
   ],
   // Gleiche ID wie bei den Wegen = Vergleich „erfahren über“ vs. „gewünscht“
   wunsch: [
-    { id: 'sportlehrkraft', label: 'Über die Sportlehrkraft der Grundschule' },
-    { id: 'grundschule', label: 'Über die Grundschule (Elternbrief, Aushang)' },
+    { id: 'sportlehrkraft', label: 'Über die Sportlehrkraft der Grundschule', gruppe: 'gs' },
+    { id: 'grundschule', label: 'Über die Grundschule (Elternbrief, Aushang)', gruppe: 'gs' },
     { id: 'verein', label: 'Über den Sportverein' },
     { id: 'sportklasse', label: 'Im Gespräch mit Sport!Klasse-Familien' },
-    { id: 'infoabend', label: 'Am Elterninfoabend' },
-    { id: 'homepage', label: 'Auf der Schulhomepage' },
-    { id: 'instagram', label: 'Auf Instagram' },
+    { id: 'infoabend', label: 'Am Elterninfoabend', gruppe: 'termin' },
+    { id: 'schnupper', label: 'Beim Schnuppertraining', gruppe: 'termin' },
+    { id: 'homepage', label: 'Auf der Schulhomepage', gruppe: 'online' },
+    { id: 'instagram', label: 'Auf Instagram', gruppe: 'online' },
+    { id: 'video', label: 'Mit einem Kurzvideo von Sport!Klasse-Kindern', gruppe: 'online' },
     { id: 'zeitung', label: 'In der Zeitung' },
-    { id: 'schnupper', label: 'Beim Schnuppertraining' },
-    { id: 'video', label: 'Mit einem Kurzvideo von Sport!Klasse-Kindern' },
     { id: 'anderes', label: 'Anders' }
   ],
+  wunschGruppen: {
+    gs: { label: 'Über die Grundschule' },
+    termin: { label: 'Bei einer Veranstaltung', info: 'Infoabend, Schnuppertraining' },
+    online: { label: 'Online', info: 'Homepage, Instagram, Kurzvideo' }
+  },
   // Weitere Fragen. typ: eins | mehr | skala (1–5) | raster. wenn = nur zeigen, wenn eine frühere Antwort passt.
   // Neue Fragen einfach ergänzen – Google-Tabelle und Auswertung passen sich selbst an. IDs nie ändern.
   fragen: [
@@ -82,14 +94,14 @@ window.SC = {
       { id: 'ohne', label: 'Ja, aber an die Präsentation erinnere ich mich nicht' },
       { id: 'nein', label: 'Nein' }] },
     { id: 'praes', typ: 'skala', kurz: 'Präsentation hilfreich', titel: 'Wie hilfreich war die Präsentation zur Sportförderung?', wenn: { abend: 'praes' }, links: 'gar nicht hilfreich', rechts: 'sehr hilfreich' },
-    { id: 'kanal', typ: 'raster', kurz: 'Unsere Kanäle', titel: 'Wie gut kennen Sie unsere Kanäle zur Sportförderung?', zeilen: [
+    { id: 'kanal', typ: 'raster', stufen: true, kurz: 'Unsere Kanäle', titel: 'Welche unserer Kanäle zur Sportförderung kennen Sie?', keine: 'Keinen davon', zeilen: [
       { id: 'hp', label: 'Homepage: Bereich „Sportförderung“' },
       { id: 'berichte', label: 'Homepage: Berichte aus dem Leistungssport' },
-      { id: 'insta', label: 'Instagram: Sport und Leistungssport' }], optionen: [
+      { id: 'insta', label: 'Instagram: Sport und Leistungssport' }], detail: 'Wie oft schauen Sie dort?', optionen: [
       { id: 'nicht', label: 'Kenne ich nicht' },
-      { id: 'kenne', label: 'Kenne ich, nutze ich nicht' },
-      { id: 'ab', label: 'Schaue ich ab und zu' },
-      { id: 'regel', label: 'Verfolge ich regelmäßig' }] },
+      { id: 'kenne', label: 'Kenne ich, nutze ich nicht', kurz: 'Eigentlich nie' },
+      { id: 'ab', label: 'Schaue ich ab und zu', kurz: 'Ab und zu' },
+      { id: 'regel', label: 'Verfolge ich regelmäßig', kurz: 'Regelmäßig' }] },
     { id: 'inhalte', typ: 'mehr', kurz: 'Interessante Inhalte', titel: 'Welche Inhalte interessieren Sie am meisten?', optionen: [
       { id: 'videos', label: 'Videos' },
       { id: 'aufnahme', label: 'Infos zur Aufnahme' },
@@ -127,8 +139,9 @@ window.SC = {
       { id: 'ja', label: 'Ja, auf jeden Fall' }, { id: 'vielleicht', label: 'Vielleicht' }, { id: 'eher_nicht', label: 'Eher nicht' }] }
   ],
   // Reihenfolge der Seiten nach den Fakten. [ ] = gemeinsam auf einer Seite. wege/erst/wann/wunsch/text sind fest eingebaut.
-  ablauf: ['wege', 'erst', 'wann', 'abend', 'praes', 'kanal', ['inhalte', 'erfolg'], 'wunsch', ['stand', 'fehlt'], 'verein', ['vereine', 'sportarten'], ['interesse', 'text']]
+  ablauf: ['wege', 'erst', 'wann', 'abend', 'praes', 'kanal', 'inhalte', 'erfolg', 'wunsch', 'stand', 'fehlt', 'verein', 'sportarten', 'vereine', ['interesse', 'text']]
 };
+
 </script>
 <style>
 /* VOICE   school open day: warm and welcoming for parents on their phones, calm for the team's analysis
@@ -200,6 +213,16 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
 .cg{font:700 13px/1.2 var(--t);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 0 -8px}
 .cg+.chips{margin-top:14px}
+.stufen{display:flex;flex-direction:column;gap:10px;margin:18px 0 10px}
+.chip.gross{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border-radius:18px;padding:14px 18px;font-size:17px}
+.chip.gross small{font-weight:500;font-size:14px;opacity:.75}
+.stufe .detail{margin:8px 0 4px 12px;padding:2px 0 4px 14px;border-left:3px solid var(--mint)}
+.stufe .detail .hint{margin:4px 0 0}
+.stufe .detail .chips{margin-top:8px}
+.mahnung{color:var(--teal);font-weight:600;text-align:center;margin:12px 0 -6px}
+.danke{text-align:center;margin:8px 0 18px}
+.danke img{display:block;width:min(240px,64%);margin:0 auto 14px}
+.danke .big{margin:0 0 8px}
 .chips.stack{flex-direction:column;align-items:stretch}
 .chips.stack .chip{text-align:left;border-radius:18px;padding:12px 18px}
 .qsub{font:800 21px/1.2 var(--d);margin:30px 0 4px;text-wrap:balance}
@@ -1691,7 +1714,7 @@ async function senden() {
 /* ---------- Eltern ---------- */
 const SEITEN = (C.ablauf || ['wege', 'erst', 'wann', 'wunsch', 'text']).map(x => [].concat(x));
 const P = SEITEN.length, ZIEL = N + 1 + P;   // Schritte: 0 Start · 1…N Fakten · N+1… Fragen-Seiten · ZIEL Ergebnis
-const neuerLauf = () => ({ schritt: 0, antw: {}, kan: new Set(), wun: new Set(), erst: '', wann: '', a: {}, t0: 0, stats: null, bekannt: [] });
+const neuerLauf = () => ({ schritt: 0, antw: {}, kan: new Set(), wun: new Set(), erst: '', wann: '', a: {}, offen: {}, rk: {}, rk0: {}, t0: 0, stats: null, bekannt: [] });
 let S = neuerLauf();
 const stage = $('#stage');
 const STUFEN = ['Neu am Start', 'Gut aufgewärmt', 'Im Training', 'Fast im Kader', 'Kader-Niveau'];
@@ -1728,6 +1751,48 @@ function beleg(id, a) {
 const chips = (liste, set, grp) => liste.map(x => `<button type="button" class="chip" data-grp="${grp}" data-id="${esc(x.id)}" aria-pressed="${set.has(x.id)}">${esc(x.label)}</button>`).join('');
 const gruppiert = (liste, set, grp) => Object.keys(C.gruppen).map(g => `<p class="cg">${esc(C.gruppen[g])}</p><div class="chips">${chips(liste.filter(x => x.gruppe === g), set, grp)}</div>`).join('') +
   `<p class="cg">Sonst</p><div class="chips">${chips(liste.filter(x => !x.gruppe), set, grp)}</div>`;
+/* Erst Oberbegriff, dann Details: Gruppen mit mindestens zwei Einträgen klappen beim Antippen auf */
+function stufenwahl(liste, set, grp, def) {
+  const offen = S.offen[grp] = S.offen[grp] || new Set();
+  const gesehen = new Set(), teile = [];
+  const gross = (attrs, label, info, an) => `<button type="button" class="chip gross" data-grp="${grp}" ${attrs} aria-pressed="${an}">${esc(label)}${info ? `<small>${esc(info)}</small>` : ''}</button>`;
+  liste.forEach(x => {
+    const g = x.gruppe, mit = g ? liste.filter(y => y.gruppe === g) : [];
+    if (!g || mit.length < 2 || !def[g]) { teile.push(gross(`data-id="${esc(x.id)}"`, x.label, '', set.has(x.id))); return; }
+    if (gesehen.has(g)) return;
+    gesehen.add(g);
+    const auf = offen.has(g);
+    teile.push(`<div class="stufe">${gross(`data-gruppe="${g}" aria-expanded="${auf}"`, def[g].label, def[g].info, auf)}
+      <div class="detail" data-fuer="${grp}:${g}"${auf ? '' : ' hidden'}><p class="hint">Genauer – bitte antippen:</p><div class="chips">${chips(mit, set, grp)}</div></div></div>`);
+  });
+  return `<div class="stufen">${teile.join('')}</div>`;
+}
+const gruppenOk = (grp, liste, set) => [...(S.offen[grp] || [])].every(g => liste.some(x => x.gruppe === g && set.has(x.id)));
+/* Raster als „Welche kennen Sie?“ + Detail je Zeile */
+function rasterStufen(q) {
+  const sel = S.rk[q.id] = S.rk[q.id] || new Set(), wert = S.a[q.id] || {};
+  return `<div class="stufen">${q.zeilen.map(z => `<div class="stufe"><button type="button" class="chip gross" data-grp="rz:${q.id}" data-zeile="${z.id}" aria-pressed="${sel.has(z.id)}">${esc(z.label)}</button>
+    <div class="detail" data-fuer="rz:${q.id}:${z.id}"${sel.has(z.id) ? '' : ' hidden'}><p class="hint">${esc(q.detail || 'Genauer:')}</p>
+    <div class="chips">${chips(q.optionen.slice(1).map(o => ({ id: o.id, label: o.kurz || o.label })), new Set([wert[z.id]]), 'r:' + q.id + ':' + z.id)}</div></div></div>`).join('')}
+    <button type="button" class="chip gross" data-grp="rz:${q.id}" data-zeile="_keine" aria-pressed="${!!S.rk0[q.id]}">${esc(q.keine || 'Keine davon')}</button></div>`;
+}
+const rasterOk = q => [...(S.rk[q.id] || [])].every(z => (S.a[q.id] || {})[z]);
+function seiteOk(ids) {
+  return ids.every(id => {
+    if (id === 'wege') return S.kan.size > 0 && gruppenOk('kan', C.kanaele, S.kan);
+    if (id === 'wunsch') return gruppenOk('wun', C.wunsch, S.wun);
+    if (FR[id] && FR[id].typ === 'raster' && FR[id].stufen) return rasterOk(FR[id]);
+    return true;
+  });
+}
+function knopfPruefen() {
+  const w = $('#seite-weiter'), h = $('#seite-hinweis');
+  if (!w) return;
+  const ids = seiteVon(S.schritt).filter(aktiv), ok = seiteOk(ids);
+  w.disabled = !ok;
+  const angefangen = Object.values(S.offen).some(o => o.size) || Object.values(S.rk).some(r => r.size);
+  if (h) h.hidden = ok || !angefangen;
+}
 const meter = (txt, anteil) => `<div class="meter"><span>${txt}</span><span class="bar"><i style="width:${anteil}%"></i></span></div>`;
 function konfetti() {
   if (ruhig) return '';
@@ -1749,10 +1814,10 @@ const autoWeiter = (ids, s) => !letzteSeite(s) && ids.length === 1 && (ids[0] ==
 function teil(id, erster) {
   const H = t => erster ? `<h2 class="mid">${esc(t)}</h2>` : `<h3 class="qsub">${esc(t)}</h3>`;
   const alle = '<p class="hint">Alles antippen, was passt</p>', eins = '<p class="hint">Bitte eins antippen</p>';
-  if (id === 'wege') return H('Wie haben Sie von unserer Sportförderung erfahren?') + alle + gruppiert(C.kanaele, S.kan, 'kan');
+  if (id === 'wege') return H('Wie haben Sie von unserer Sportförderung erfahren?') + alle + (C.gruppenEltern ? stufenwahl(C.kanaele, S.kan, 'kan', C.gruppenEltern) : gruppiert(C.kanaele, S.kan, 'kan'));
   if (id === 'erst') return H('Und wo haben Sie zuerst von uns gehört?') + eins + `<div class="chips">${chips(C.kanaele.filter(k => S.kan.has(k.id)), new Set([S.erst]), 'erst')}</div>`;
   if (id === 'wann') return H('Wann haben Sie zum ersten Mal von der Sport!Klasse gehört?') + eins + `<div class="chips">${chips(C.wann, new Set([S.wann]), 'wann')}</div>`;
-  if (id === 'wunsch') return H('Wie möchten Sie über die Sport!Klasse informiert werden?') + alle + `<div class="chips">${chips(C.wunsch, S.wun, 'wun')}</div>`;
+  if (id === 'wunsch') return H('Wie möchten Sie über die Sport!Klasse informiert werden?') + alle + (C.wunschGruppen ? stufenwahl(C.wunsch, S.wun, 'wun', C.wunschGruppen) : `<div class="chips">${chips(C.wunsch, S.wun, 'wun')}</div>`);
   if (id === 'text') return `<label class="lbl" for="sc-text">Möchten Sie uns noch etwas fragen oder mitteilen? <span class="hint">(optional)</span></label>
     <textarea id="sc-text" rows="3" maxlength="500"></textarea><input class="hp" id="sc-hp" tabindex="-1" autocomplete="off" aria-hidden="true">`;
   const q = FR[id];
@@ -1763,6 +1828,7 @@ function teil(id, erster) {
   if (q.typ === 'skala') return H(q.titel) + `<div class="skala" role="group" aria-label="${esc(q.links)} (1) bis ${esc(q.rechts)} (5)">${[1, 2, 3, 4, 5].map(v =>
       `<button type="button" class="chip sk" data-grp="${g}" data-id="${v}" aria-pressed="${S.a[id] === v}">${v}</button>`).join('')}</div>
     <div class="sk-ends"><span>${esc(q.links)}</span><span>${esc(q.rechts)}</span></div>`;
+  if (q.typ === 'raster' && q.stufen) return H(q.titel) + alle + rasterStufen(q);
   if (q.typ === 'raster') return H(q.titel) + q.zeilen.map(z => `<div class="rz"><p class="rz-l">${esc(z.label)}</p>
     <div class="chips">${chips(q.optionen, new Set([(S.a[id] || {})[z.id]]), 'r:' + id + ':' + z.id)}</div></div>`).join('');
   return '';
@@ -1780,24 +1846,30 @@ function weiter() {
 function eltern() {
   const s = S.schritt;
   if (s === 0) return zeige(`<h1 class="big">${esc(C.frage)}</h1>
-    <div class="stickers" aria-hidden="true">${C.teaser.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+    ${C.teaser.length ? `<div class="stickers" aria-hidden="true">${C.teaser.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
     <p class="lead">${esc(C.intro)}</p>
-    <button class="btn primary wide" data-act="start">Check starten</button>
-    <p class="note">${N} Hürden · ${esc(C.dauer || 'etwa 2 Minuten')}</p>`);
+    <button class="btn primary wide" data-act="start">${N ? 'Check starten' : 'Los geht’s'}</button>
+    <p class="note">${N ? N + ' Facts · ' : ''}${esc(C.dauer || 'etwa 2 Minuten')}</p>`);
   if (s <= N) {
     const f = C.fakten[s - 1], a = S.antw[f.id];
     const unten = a ? `<div class="more"><p>${esc(f.mehr)}</p>${beleg(f.id, a)}</div>`
       : '<div class="duo"><button class="btn" data-act="ja">Wusste ich vorher</button><button class="btn primary" data-act="nein">Neu für mich</button></div>';
-    return zeige(`${meter(`Hürde ${s} von ${N}`, Math.round(100 * (s - 1 + (a ? 1 : 0)) / N))}
+    return zeige(`${meter(`Fact ${s} von ${N}`, Math.round(100 * (s - 1 + (a ? 1 : 0)) / N))}
       <article class="fact${a ? ' open' : ''}"><p class="q">Wussten Sie schon?</p><p class="hook">${esc(f.hook)}</p><h2 class="ftext">${esc(f.text)}</h2>${unten}</article>
-      ${a ? `<button class="btn primary wide" data-act="weiter">${s < N ? 'Nächste Hürde' : 'Auf zur Zielgeraden'}</button>` : ''}`);
+      ${a ? `<button class="btn primary wide" data-act="weiter">${s < N ? 'Nächster Fact' : 'Auf zur Zielgeraden'}</button>` : ''}`);
   }
   if (s < ZIEL) {
     const ids = seiteVon(s).filter(aktiv);
-    const knopf = letzteSeite(s) ? '<button class="btn primary wide" data-act="senden">Ins Ziel laufen</button>'
-      : autoWeiter(ids, s) ? '' : `<button class="btn primary wide" data-act="weiter" id="seite-weiter"${ids.includes('wege') && !S.kan.size ? ' disabled' : ''}>Weiter</button>`;
-    return zeige(`${meter('Zielgerade', Math.round(100 * (s - N) / P))}${ids.map((id, i) => teil(id, i === 0)).join('')}${knopf}`);
+    const knopf = letzteSeite(s) ? `<button class="btn primary wide" data-act="senden">${N ? 'Ins Ziel laufen' : 'Absenden'}</button>`
+      : autoWeiter(ids, s) ? '' : `<p class="hint mahnung" id="seite-hinweis" hidden>Bitte bei Ihrer Auswahl noch genauer antippen.</p><button class="btn primary wide" data-act="weiter" id="seite-weiter"${seiteOk(ids) ? '' : ' disabled'}>Weiter</button>`;
+    zeige(`${meter(N ? 'Zielgerade' : 'Ihre Antworten', Math.round(100 * (s - N) / P))}${ids.map((id, i) => teil(id, i === 0)).join('')}${knopf}`);
+    return knopfPruefen();
   }
+  if (!N) return zeige(`${konfetti()}
+    <div class="danke"><img src="${LOGO_SK}" alt="Sport!Klasse Gymnasium Norf"><h2 class="big">Vielen Dank!</h2>
+      <p class="lead">Ihre Antworten helfen uns, Eltern noch besser über die Sportförderung zu informieren.</p></div>
+    <div class="cta"><h3>${esc(C.abschlussTitel)}</h3><p>${esc(C.abschluss)}</p>
+      ${/^https:\/\//.test(C.mehrUrl) ? `<a class="btn primary" href="${esc(C.mehrUrl)}" target="_blank" rel="noopener">Mehr zur Sportförderung</a>` : ''}</div>`);
   const k = S.bekannt.length;
   const schnitt = S.stats && S.stats.n >= C.mindestAntworten ? ` Im Schnitt kannten Eltern ${de(S.stats.summeBekannt / S.stats.n)}.` : '';
   zeige(`${konfetti()}
@@ -1816,15 +1888,43 @@ stage.addEventListener('click', e => {
     const grp = chip.dataset.grp, id = chip.dataset.id;
     const markiere = test => stage.querySelectorAll('.chip').forEach(c => { if (c.dataset.grp === grp) c.setAttribute('aria-pressed', test(c.dataset.id)); });
     const q = grp.startsWith('q:') ? FR[grp.slice(2)] : null;
+    const zeigeDetails = () => stage.querySelectorAll('.detail').forEach(d => {
+      const [g1, g2, g3] = d.dataset.fuer.split(':');
+      d.hidden = g1 === 'rz' ? !(S.rk[g2] || new Set()).has(g3) : !(S.offen[g1] || new Set()).has(g2);
+    });
+    if (chip.dataset.gruppe) {                                           // Oberbegriff auf- oder zuklappen
+      const g = chip.dataset.gruppe, offen = S.offen[grp] = S.offen[grp] || new Set();
+      const set = grp === 'kan' ? S.kan : S.wun, liste = grp === 'kan' ? C.kanaele : C.wunsch;
+      if (offen.has(g)) { offen.delete(g); liste.filter(x => x.gruppe === g).forEach(x => set.delete(x.id)); }
+      else { offen.add(g); if (grp === 'kan') S.kan.delete('erstmals'); }
+      stage.querySelectorAll('.chip').forEach(c => {
+        if (c.dataset.grp !== grp) return;
+        const an = c.dataset.gruppe ? offen.has(c.dataset.gruppe) : set.has(c.dataset.id);
+        c.setAttribute('aria-pressed', an); if (c.dataset.gruppe) c.setAttribute('aria-expanded', an);
+      });
+      zeigeDetails(); knopfPruefen();
+      return;
+    }
+    if (grp.startsWith('rz:')) {                                         // Kanal antippen = kenne ich
+      const qid = grp.slice(3), z = chip.dataset.zeile, sel = S.rk[qid] = S.rk[qid] || new Set();
+      if (z === '_keine') { S.rk0[qid] = !S.rk0[qid]; if (S.rk0[qid]) { sel.clear(); S.a[qid] = {}; } }
+      else if (sel.has(z)) { sel.delete(z); if (S.a[qid]) delete S.a[qid][z]; }
+      else { sel.add(z); S.rk0[qid] = false; }
+      stage.querySelectorAll('.chip').forEach(c => { if (c.dataset.grp === grp) c.setAttribute('aria-pressed', c.dataset.zeile === '_keine' ? !!S.rk0[qid] : sel.has(c.dataset.zeile)); });
+      stage.querySelectorAll(`.chip[data-grp^="r:${qid}:"]`).forEach(c => { const zz = c.dataset.grp.split(':')[2]; c.setAttribute('aria-pressed', (S.a[qid] || {})[zz] === c.dataset.id); });
+      zeigeDetails(); knopfPruefen();
+      return;
+    }
     if (grp === 'kan' || grp === 'wun' || (q && q.typ === 'mehr')) {       // Mehrfachauswahl
       const liste = grp === 'kan' ? C.kanaele : grp === 'wun' ? C.wunsch : q.optionen;
       const set = grp === 'kan' ? S.kan : grp === 'wun' ? S.wun : (S.a[q.id] = S.a[q.id] || new Set());
       const allein = x => x === 'erstmals' || !!(liste.find(o => o.id === x) || {}).allein;
       if (set.has(id)) set.delete(id);
-      else if (allein(id)) { set.clear(); set.add(id); }
+      else if (allein(id)) { set.clear(); set.add(id); if (S.offen[grp]) S.offen[grp].clear(); }
       else { [...set].filter(allein).forEach(x => set.delete(x)); set.add(id); }
       markiere(x => set.has(x));
-      const w = $('#seite-weiter'); if (w && grp === 'kan') w.disabled = !S.kan.size;
+      if (S.offen[grp]) stage.querySelectorAll('.chip[data-gruppe]').forEach(c => { if (c.dataset.grp === grp) { const an = S.offen[grp].has(c.dataset.gruppe); c.setAttribute('aria-pressed', an); c.setAttribute('aria-expanded', an); } });
+      zeigeDetails(); knopfPruefen();
       return;
     }
     if (S.tippt) return;                                                   // Einfachauswahl
@@ -1832,6 +1932,7 @@ stage.addEventListener('click', e => {
     else if (q) S.a[q.id] = q.typ === 'skala' ? Number(id) : id;
     else if (grp.startsWith('r:')) { const [, qid, z] = grp.split(':'); (S.a[qid] = S.a[qid] || {})[z] = id; }
     markiere(x => x === id);
+    knopfPruefen();
     if (autoWeiter(seiteVon(S.schritt).filter(aktiv), S.schritt)) {
       S.tippt = true;
       setTimeout(() => { S.tippt = false; weiter(); eltern(); }, ruhig ? 0 : 260);
@@ -1843,16 +1944,26 @@ stage.addEventListener('click', e => {
   const act = b.dataset.act;
   if (act === 'start') {
     S.t0 = Date.now(); S.schritt = 1;
-    statistik(C.anlass).then(x => { S.stats = x; }).catch(() => {});
+    if (N) statistik(C.anlass).then(x => { S.stats = x; }).catch(() => {});   // ohne Fakten sehen Eltern keine Zahlen
   } else if (act === 'ja' || act === 'nein') {
     S.antw[C.fakten[S.schritt - 1].id] = act; S.sprung = true;
   } else if (act === 'weiter') {
+    if (S.schritt > N && !seiteOk(seiteVon(S.schritt).filter(aktiv))) return;
     weiter();
   } else if (act === 'senden') {
     const nach = w => C.fakten.filter(f => S.antw[f.id] === w).map(f => f.id);
     S.bekannt = nach('ja');
     const antworten = {};
-    (C.fragen || []).forEach(q => { const v = S.a[q.id]; if (v != null && aktiv(q.id)) antworten[q.id] = v instanceof Set ? [...v] : v; });
+    (C.fragen || []).forEach(q => {
+      if (!aktiv(q.id)) return;
+      if (q.typ === 'raster' && q.stufen) {                                // nicht angetippt = „kenne ich nicht“
+        const sel = S.rk[q.id] || new Set();
+        if (!S.rk0[q.id] && !sel.size) return;
+        antworten[q.id] = Object.fromEntries(q.zeilen.map(z => [z.id, sel.has(z.id) && (S.a[q.id] || {})[z.id] ? S.a[q.id][z.id] : q.optionen[0].id]));
+        return;
+      }
+      const v = S.a[q.id]; if (v != null) antworten[q.id] = v instanceof Set ? [...v] : v;
+    });
     const p = { anlass: C.anlass, bekannt: S.bekannt, neu: nach('nein'), unklar: nach('unklar'),
       kanaele: [...S.kan], erst: S.erst, wann: S.wann, wunsch: [...S.wun], antworten, text: ($('#sc-text') || { value: '' }).value.trim().slice(0, 500),
       dauer: Math.round((Date.now() - S.t0) / 1000), hp: ($('#sc-hp') || { value: '' }).value, meta: META };
@@ -1956,11 +2067,15 @@ async function team() {
     .map(w => ({ id: w.id, l: lab(C.kanaele, w.id), e: pct(s.kanaele[w.id] || 0, n), g: pct(s.wunsch[w.id] || 0, n) })).sort((a, b) => (b.g - b.e) - (a.g - a.e));
   const nurWunsch = C.wunsch.filter(w => !C.kanaele.some(k => k.id === w.id) && w.id !== 'anderes')
     .map(w => ({ id: w.id, l: w.label.replace(/^(Beim|Mit einem|Über die|Über den|Auf der|Auf|Am|Im|In der) /, ''), g: pct(s.wunsch[w.id] || 0, n) })).sort((a, b) => b.g - a.g);
-  $('#a-title').textContent = n ? `Am wenigsten bekannt: ${fakt[0].f.kurz} – ${fakt[0].neu} % war das neu.` : 'Noch keine Antworten für „' + s.anlass + '“.';
+  const topWeg = C.kanaele.filter(k => k.id !== 'erstmals' && k.id !== 'anderes').map(k => ({ l: k.label, p: pct(s.kanaele[k.id] || 0, n) })).sort((a, b) => b.p - a.p)[0];
+  $('#a-title').textContent = !n ? 'Noch keine Antworten für „' + s.anlass + '“.'
+    : N ? `Am wenigsten bekannt: ${fakt[0].f.kurz} – ${fakt[0].neu} % war das neu.` : `${n} Teilnahmen · häufigster Weg: ${topWeg.l} (${topWeg.p} %)`;
+  $('#a-fakten').closest('.panel').hidden = !N;
+  $('#a-heat').closest('.panel').hidden = !N;
   const luecke = wege[0], ia = FR.interesse && fr.interesse;
   $('#a-kpis').innerHTML = [
     [n, 'Teilnahmen'],
-    [n ? de(s.summeBekannt / n) + ' / ' + N : '–', 'Fakten im Schnitt bekannt'],
+    N ? [n ? de(s.summeBekannt / n) + ' / ' + N : '–', 'Fakten im Schnitt bekannt'] : null,
     [pct(s.kanaele.erstmals || 0, n) + ' %', 'heute zum ersten Mal gehört'],
     ia ? [pct(ia.werte[FR.interesse.optionen[0].id] || 0, ia.n) + ' %', esc(FR.interesse.kurz) + ': ' + esc(FR.interesse.optionen[0].label)] : null,
     [luecke && n && luecke.g > luecke.e ? '+' + (luecke.g - luecke.e) : '–', luecke && n && luecke.g > luecke.e ? 'Prozentpunkte Lücke bei „' + esc(luecke.l) + '“' : 'größte Lücke']
@@ -1980,8 +2095,8 @@ async function team() {
   $('#a-heat').innerHTML = `<thead><tr><th>Weg</th><th class="num">n</th>${C.fakten.map(f => `<th class="num">${esc(f.kurz)}</th>`).join('')}</tr></thead><tbody>` +
     zeilenH.map(z => `<tr><td>${esc(z.l)}</td><td class="num">${z.n}</td>${C.fakten.map(f => zelle(pct(z.x[f.id] || 0, z.n))).join('')}</tr>`).join('') + '</tbody>';
   const jahre = s.anlaesse.slice().sort((a, b) => a.anlass.localeCompare(b.anlass, 'de'));
-  $('#a-jtab').innerHTML = '<thead><tr><th>Anlass</th><th class="num">Teilnahmen</th><th class="num">Fakten bekannt</th><th class="num">Erstmals gehört</th></tr></thead><tbody>' +
-    jahre.map(a => `<tr><td>${esc(a.anlass)}</td><td class="num">${a.n}</td><td class="num">${pct(a.bekannt, a.gefragt)} %</td><td class="num">${pct(a.erstmals, a.n)} %</td></tr>`).join('') + '</tbody>';
+  $('#a-jtab').innerHTML = `<thead><tr><th>Anlass</th><th class="num">Teilnahmen</th>${N ? '<th class="num">Fakten bekannt</th>' : ''}<th class="num">Erstmals gehört</th></tr></thead><tbody>` +
+    jahre.map(a => `<tr><td>${esc(a.anlass)}</td><td class="num">${a.n}</td>${N ? `<td class="num">${pct(a.bekannt, a.gefragt)} %</td>` : ''}<td class="num">${pct(a.erstmals, a.n)} %</td></tr>`).join('') + '</tbody>';
   const texte = (s.texte || []).slice().reverse();
   $('#a-texte').innerHTML = texte.length ? texte.map(t => `<li>${esc(t)}</li>`).join('') : '<li>Noch keine Freitexte.</li>';
 }
@@ -2010,9 +2125,9 @@ $('#a-copy').addEventListener('click', () => {
     return `${q.kurz}: ${o.map(x => `${x.l} (${x.p} %)`).join(', ')}`;
   }).filter(Boolean);
   const txt = [`Sport!Check – ${s.anlass}: ${n} Teilnahmen`,
-    `Im Schnitt bekannt: ${de(s.summeBekannt / n)} von ${N} Fakten`,
-    `Am wenigsten bekannt: ${fakt.slice(0, 3).map(x => `${x.l} (${x.b} %)`).join(', ')}`,
-    `Am bekanntesten: ${fakt[fakt.length - 1].l} (${fakt[fakt.length - 1].b} %)`,
+    N ? `Im Schnitt bekannt: ${de(s.summeBekannt / n)} von ${N} Fakten` : '',
+    N ? `Am wenigsten bekannt: ${fakt.slice(0, 3).map(x => `${x.l} (${x.b} %)`).join(', ')}` : '',
+    N ? `Am bekanntesten: ${fakt[fakt.length - 1].l} (${fakt[fakt.length - 1].b} %)` : '',
     `Häufigste Wege: ${kan.map(x => `${x.l} (${x.p} %)`).join(', ')}`,
     (() => { const e = C.kanaele.map(k => ({ l: k.label, p: pct((s.erst || {})[k.id] || 0, n) })).sort((a, b) => b.p - a.p).slice(0, 3); return `Erster Kontakt meist über: ${e.map(x => `${x.l} (${x.p} %)`).join(', ')}`; })(),
     `Zum ersten Mal gehört: ${C.wann.map(x => `${x.label} ${pct((s.wann || {})[x.id] || 0, n)} %`).join(' · ')}`,
@@ -2034,9 +2149,11 @@ $('#foot').innerHTML = 'Anonym: keine Namen, keine Kontaktdaten. Die Antworten n
   (/^https:\/\//.test(C.impressumUrl) ? `<a href="${esc(C.impressumUrl)}">Impressum</a>` : '') +
   (/^https:\/\//.test(C.datenschutzUrl) ? `<a href="${esc(C.datenschutzUrl)}">Datenschutz</a>` : '');
 $('#demo').hidden = !DEMO;
+if (C.wand === false) $('#demo a[href="#wand"]').remove();
+if (!N) document.querySelector('#eltern .track').style.display = 'none';
 function route() {
   const v = location.hash.slice(1);
-  const ziel = v === 'wand' ? 'wand' : (v === 'team' || v === 'auswertung') ? 'team' : 'eltern';
+  const ziel = v === 'wand' && C.wand !== false ? 'wand' : (v === 'team' || v === 'auswertung') ? 'team' : 'eltern';
   document.querySelectorAll('.view').forEach(el => { el.hidden = el.id !== ziel; });
   clearInterval(wandTimer); clearInterval(tickTimer);
   document.title = ziel === 'wand' ? 'Sport!Check Live' : ziel === 'team' ? 'Sport!Check Team' : 'Sport!Check';

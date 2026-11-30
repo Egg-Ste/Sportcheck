@@ -1,0 +1,2180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sport!Check</title>
+<script>
+/* ===================== KONFIGURATION – hier anpassen =====================
+   Jedes Jahr: nur "anlass" ändern. Die IDs (f1 …, grundschule …) nie ändern,
+   sonst klappt der Jahresvergleich nicht. Texte dürfen jederzeit angepasst werden. */
+window.SC = {
+  anlass: 'Tag der offenen Tür 2026',
+  apiUrl: 'https://script.google.com/macros/s/AKfycbzdvvjskCCnLRhk768VpIZqofWYA4e30tQerUM9jgSrKxv9snx2To8K8HIxz1XvCwg/exec',   // Web-App-URL aus Apps Script (endet auf /exec). Leer = Demo mit Beispieldaten
+  oeffentlicheUrl: 'https://egg-ste.github.io/Sportcheck/',   // Adresse dieser Seite (für den QR-Code an der Live-Wand)
+  frage: 'Wie gut kennen Sie unsere Sportförderung?',
+  intro: 'Zehn Fakten und ein paar kurze Fragen, ganz anonym: Tippen Sie jeweils, ob Sie es schon vor heute wussten. Danach kennen Sie uns besser – und wir wissen, wie gut wir informieren.',
+  dauer: '3–4 Minuten',
+  teaser: ['Olympiastützpunkt', 'Kanu & Boxen', 'Top20', 'Schneesport'],
+  wandText: 'Nehmen Sie sich 3–4 Minuten Zeit für uns.',
+  abschlussTitel: 'Lust auf mehr?',
+  abschluss: 'Sprechen Sie uns direkt hier an der Station an. Mitte Januar laden wir zum Schnuppertraining in die Athletik-AGs ein.',
+  mehrUrl: 'https://gymnasium-norf.de/sportfoerderung/',
+  impressumUrl: '',      // Link zum Impressum der Schulhomepage
+  datenschutzUrl: '',    // Link zur Datenschutzerklärung der Schule
+  mindestAntworten: 5,   // erst ab so vielen Antworten werden Prozentwerte gezeigt
+  fakten: [
+    { id: 'f1', kurz: 'Sport!Klasse 5–10', hook: 'Klasse 5 bis 10', text: 'Die Sport!Klasse begleitet sportbegeisterte Kinder sechs Jahre lang – von Klasse 5 bis 10.', mehr: 'Für alle, die mehr Sport wollen: ob schon im Leistungssport oder einfach mit viel Bewegungsfreude.' },
+    { id: 'f2', kurz: 'Athletik-AG 5/6', hook: 'Zweimal pro Woche', text: 'Athletik-AG: In Klasse 5 und 6 trainieren die Kinder zweimal pro Woche Athletik und Koordination.', mehr: 'Einmal im Monat steht außerdem Teambuilding auf dem Plan.' },
+    { id: 'f3', kurz: 'Motorik-AG 7/8', hook: 'Kanu, Boxen, Cheerleading', text: 'In Klasse 7 und 8 wechselt die Sportart – vom Kanu auf dem Sandhofsee bis zum Inline-Skaterhockey.', mehr: 'In der Motorik-AG gibt es jede Woche eine Doppelstunde, teils mit externen Trainern: Sportabzeichen, Boxen, Tanz, Rudern, Calisthenics.' },
+    { id: 'f4', kurz: 'Olympiastützpunkt', hook: 'Olympiastützpunkt', text: 'Das Gymnasium Norf ist Partnerschule des Olympiastützpunkts Rheinland.', mehr: 'Das öffnet Türen zu Sportpsychologie, medizinischer Beratung, Karriereplanung und Sportstipendien.' },
+    { id: 'f5', kurz: 'Top7, Top20 & Junioren', hook: 'Top7 · Top20 · Junioren', text: 'Bei uns lernen Sportlerinnen und Sportler aus Landes- und Bundeskadern, auch mit EM-Teilnahmen. Für sie gibt es eigene Förderstufen: Top7, Top20 und die Junioren.', mehr: 'Mit Freistellungen für Turniere und Trainingslager, optimiertem Stundenplan und persönlicher Beratung – bis zum Abitur.' },
+    { id: 'f6', kurz: 'Schule & Wettkampf', hook: 'Wettkampf? Geplant.', text: 'Fehlzeiten durch Wettkämpfe werden im Voraus organisiert – mit festen Absprachen im Kollegium.', mehr: 'Ab Klasse 8 oder 9 beginnt die Anschlussförderung mit regelmäßigen Beratungsgesprächen und angepassten Stundenplänen.' },
+    { id: 'f7', kurz: 'Partner', hook: 'Starke Partner', text: 'Die Sport!Klasse arbeitet mit Leistungssportvereinen in Schwimmen, Hockey, Rudern und Golf zusammen.', mehr: 'Partner sind unter anderem Neusser RV, Neusser SV, HTC Neuss, Hummelbachaue Golf, der TSV Norf, „Neuss macht Sport“ und der Rhein-Kreis Neuss.' },
+    { id: 'f8', kurz: 'Mentale Stärke', hook: 'Kopfsache', text: 'Stark im Kopf: Sportpsychologische Workshops gehören fest zur Förderung.', mehr: 'Zum Beispiel „Power & Pause“ zu Motivation, Stress und Erholung – und in Klasse 9 ein Workshop mit einer Sportpsychologin des Olympiastützpunkts.' },
+    { id: 'f9', kurz: 'Verantwortung', hook: 'Mehr als Medaillen', text: 'In Klasse 9 und 10 geht es auch um Verantwortung: Inklusion, Mini-Praktikum im Verein und Erste Hilfe.', mehr: 'Inklusive Sporteinheiten mit dem GWN Sport-Team von Special Olympics NRW, dazu die AG „Unified Volleyball“. Der Erste-Hilfe-Kurs zählt auch für Trainerlizenz und Führerschein.' },
+    { id: 'f10', kurz: 'Oberstufe & Abi', hook: 'Schneesport · Sport-LK · Trainerlizenz', text: 'Auch in der Oberstufe bleibt Sport ein Profil: Schneesport in den Alpen, Sport-Leistungskurs und eine Trainerlizenz.', mehr: 'In der EF gibt es ein Schneesport-Kompaktseminar mit einer Woche in den Alpen, in der Qualifikationsphase den Sport-LK bis ins Abitur und einen Kurs zur Fitnesstrainer-B-Lizenz.' }
+  ],
+  // Wege: Jede Option passt zu einer Maßnahme, die das Team steuern kann. gruppe = Hebel für die Auswertung
+  kanaele: [
+    { id: 'sportlehrkraft', label: 'Sportlehrkraft der Grundschule', gruppe: 'partner' },
+    { id: 'grundschule', label: 'Grundschule (Elternbrief, Aushang)', gruppe: 'partner' },
+    { id: 'verein', label: 'Sportverein oder Trainer', gruppe: 'partner' },
+    { id: 'sportklasse', label: 'Familien der Sport!Klasse', gruppe: 'familien' },
+    { id: 'schule', label: 'Andere Familien unserer Schule', gruppe: 'familien' },
+    { id: 'bekannte', label: 'Bekannte, andere Eltern', gruppe: 'familien' },
+    { id: 'infoabend', label: 'Elterninfoabend', gruppe: 'direkt' },
+    { id: 'homepage', label: 'Schulhomepage', gruppe: 'direkt' },
+    { id: 'instagram', label: 'Instagram', gruppe: 'direkt' },
+    { id: 'zeitung', label: 'NGZ / Rheinische Post', gruppe: 'presse' },
+    { id: 'norfbach', label: 'Norfbachkurier', gruppe: 'presse' },
+    { id: 'radio', label: 'Radio (NE-WS 89.4)', gruppe: 'presse' },
+    { id: 'erstmals', label: 'Heute zum ersten Mal' },
+    { id: 'anderes', label: 'Anderes' }
+  ],
+  gruppen: { partner: 'Grundschule & Verein', familien: 'Familien & Bekannte', direkt: 'Direkt von der Schule', presse: 'Presse & Radio' },
+  // So sehen Eltern die Gruppen: erst Oberbegriff antippen, dann klappen die Details auf
+  gruppenEltern: {
+    partner: { label: 'Über die Grundschule oder einen Sportverein' },
+    familien: { label: 'Über Familien, Freunde oder Bekannte' },
+    direkt: { label: 'Direkt über die Schule', info: 'Infoabend, Homepage, Instagram' },
+    presse: { label: 'Über Zeitung oder Radio' }
+  },
+  wann: [
+    { id: 'frueh', label: 'Schon vor der 4. Klasse' },
+    { id: 'sommer', label: 'Rund um die Sommerferien' },
+    { id: 'herbst', label: 'In diesem Herbst' },
+    { id: 'heute', label: 'Heute' }
+  ],
+  // Gleiche ID wie bei den Wegen = Vergleich „erfahren über“ vs. „gewünscht“
+  wunsch: [
+    { id: 'sportlehrkraft', label: 'Über die Sportlehrkraft der Grundschule', gruppe: 'gs' },
+    { id: 'grundschule', label: 'Über die Grundschule (Elternbrief, Aushang)', gruppe: 'gs' },
+    { id: 'verein', label: 'Über den Sportverein' },
+    { id: 'sportklasse', label: 'Im Gespräch mit Sport!Klasse-Familien' },
+    { id: 'infoabend', label: 'Am Elterninfoabend', gruppe: 'termin' },
+    { id: 'schnupper', label: 'Beim Schnuppertraining', gruppe: 'termin' },
+    { id: 'homepage', label: 'Auf der Schulhomepage', gruppe: 'online' },
+    { id: 'instagram', label: 'Auf Instagram', gruppe: 'online' },
+    { id: 'video', label: 'Mit einem Kurzvideo von Sport!Klasse-Kindern', gruppe: 'online' },
+    { id: 'zeitung', label: 'In der Zeitung' },
+    { id: 'anderes', label: 'Anders' }
+  ],
+  wunschGruppen: {
+    gs: { label: 'Über die Grundschule' },
+    termin: { label: 'Bei einer Veranstaltung', info: 'Infoabend, Schnuppertraining' },
+    online: { label: 'Online', info: 'Homepage, Instagram, Kurzvideo' }
+  },
+  // Weitere Fragen. typ: eins | mehr | skala (1–5) | raster. wenn = nur zeigen, wenn eine frühere Antwort passt.
+  // Neue Fragen einfach ergänzen – Google-Tabelle und Auswertung passen sich selbst an. IDs nie ändern.
+  fragen: [
+    { id: 'abend', typ: 'eins', kurz: 'Elterninfoabend', titel: 'Waren Sie beim Elterninfoabend unserer Schule?', optionen: [
+      { id: 'praes', label: 'Ja, und die Präsentation zur Sportförderung habe ich gesehen' },
+      { id: 'ohne', label: 'Ja, aber an die Präsentation erinnere ich mich nicht' },
+      { id: 'nein', label: 'Nein' }] },
+    { id: 'praes', typ: 'skala', kurz: 'Präsentation hilfreich', titel: 'Wie hilfreich war die Präsentation zur Sportförderung?', wenn: { abend: 'praes' }, links: 'gar nicht hilfreich', rechts: 'sehr hilfreich' },
+    { id: 'kanal', typ: 'raster', stufen: true, kurz: 'Unsere Kanäle', titel: 'Welche unserer Kanäle zur Sportförderung kennen Sie?', keine: 'Keinen davon', zeilen: [
+      { id: 'hp', label: 'Homepage: Bereich „Sportförderung“' },
+      { id: 'berichte', label: 'Homepage: Berichte aus dem Leistungssport' },
+      { id: 'insta', label: 'Instagram: Sport und Leistungssport' }], detail: 'Wie oft schauen Sie dort?', optionen: [
+      { id: 'nicht', label: 'Kenne ich nicht' },
+      { id: 'kenne', label: 'Kenne ich, nutze ich nicht', kurz: 'Eigentlich nie' },
+      { id: 'ab', label: 'Schaue ich ab und zu', kurz: 'Ab und zu' },
+      { id: 'regel', label: 'Verfolge ich regelmäßig', kurz: 'Regelmäßig' }] },
+    { id: 'inhalte', typ: 'mehr', kurz: 'Interessante Inhalte', titel: 'Welche Inhalte interessieren Sie am meisten?', optionen: [
+      { id: 'videos', label: 'Videos' },
+      { id: 'aufnahme', label: 'Infos zur Aufnahme' },
+      { id: 'stufen', label: 'Förderangebote nach Klassenstufen' },
+      { id: 'erfolge', label: 'Erfolge älterer Leistungssportlerinnen und -sportler' },
+      { id: 'alltag', label: 'Alltag in der Sport!Klasse 5/6 (Athletik-AG, Teambuilding, Klassenfahrt)' },
+      { id: 'partner', label: 'Kooperationspartner und Vereine' },
+      { id: 'termine', label: 'Termine (Infoabend, Sichtung, Tag der offenen Tür)' }] },
+    { id: 'erfolg', typ: 'skala', kurz: 'Erfolgsberichte wichtig', titel: 'Wie wichtig sind Berichte über erfolgreiche Sportlerinnen und Sportler für Ihr Interesse?', links: 'unwichtig', rechts: 'sehr wichtig' },
+    { id: 'stand', typ: 'skala', kurz: 'Stand hilfreich', titel: 'Wie hilfreich waren die Informationen heute am Stand?', links: 'gar nicht hilfreich', rechts: 'sehr hilfreich' },
+    { id: 'fehlt', typ: 'mehr', kurz: 'Bisher gefehlt', titel: 'Welche Informationen haben Ihnen bisher gefehlt?', optionen: [
+      { id: 'anmeldung', label: 'Ablauf der Anmeldung' },
+      { id: 'umfang', label: 'Umfang des Sportunterrichts' },
+      { id: 'training', label: 'Vereinbarkeit von Schule und Vereinstraining' },
+      { id: 'person', label: 'Feste Ansprechperson' },
+      { id: 'beispiele', label: 'Erfolge und Beispiele' },
+      { id: 'nichts', label: 'Mir hat nichts gefehlt', allein: true }] },
+    { id: 'verein', typ: 'eins', kurz: 'Kind im Verein', titel: 'Ist Ihr Kind in einem Sportverein aktiv?', optionen: [
+      { id: 'leistung', label: 'Ja, im Wettkampf- oder Leistungsbereich' },
+      { id: 'freizeit', label: 'Ja, in der Freizeit' },
+      { id: 'nein', label: 'Nein' }] },
+    { id: 'vereine', typ: 'mehr', kurz: 'Verein', titel: 'In welchem Verein?', wenn: { verein: ['leistung', 'freizeit'] }, optionen: [
+      { id: 'tsv_norf', label: 'TSV Norf' }, { id: 'rosellen', label: 'SV Rosellen' }, { id: 'neusser_sv', label: 'Neusser SV' },
+      { id: 'htc', label: 'HTC Neuss' }, { id: 'neusser_rv', label: 'Neusser Ruderverein' }, { id: 'dormagen', label: 'TSV Bayer Dormagen' },
+      { id: 'hoisten', label: 'DJK Germania Hoisten' }, { id: 'rheinkraft', label: 'DJK Rheinkraft Neuss' }, { id: 'grimlinghausen', label: 'SC Grimlinghausen' },
+      { id: 'holzheim', label: 'Holzheimer SG' }, { id: 'gnadental', label: 'DJK Gnadental' }, { id: 'uedesheim', label: 'SV Uedesheim' },
+      { id: 'golf', label: 'Golfclub Hummelbachaue' }, { id: 'anderer', label: 'Anderer Verein' }] },
+    { id: 'sportarten', typ: 'mehr', kurz: 'Sportart', titel: 'Welche Sportart?', wenn: { verein: ['leistung', 'freizeit'] }, optionen: [
+      { id: 'fussball', label: 'Fußball' }, { id: 'handball', label: 'Handball' }, { id: 'basketball', label: 'Basketball' },
+      { id: 'hockey', label: 'Hockey' }, { id: 'tennis', label: 'Tennis' }, { id: 'golf', label: 'Golf' },
+      { id: 'schwimmen', label: 'Schwimmen' }, { id: 'rudern', label: 'Rudern' }, { id: 'leichtathletik', label: 'Leichtathletik' },
+      { id: 'turnen', label: 'Turnen' }, { id: 'kampfsport', label: 'Kampfsport' }, { id: 'tanzen', label: 'Tanzen oder Cheerleading' },
+      { id: 'reiten', label: 'Reiten oder Voltigieren' }, { id: 'andere', label: 'Andere Sportart' }] },
+    { id: 'interesse', typ: 'eins', kurz: 'Sport!Klasse interessant', titel: 'Ist die Sport!Klasse für Ihr Kind interessant?', optionen: [
+      { id: 'ja', label: 'Ja, auf jeden Fall' }, { id: 'vielleicht', label: 'Vielleicht' }, { id: 'eher_nicht', label: 'Eher nicht' }] }
+  ],
+  // Reihenfolge der Seiten nach den Fakten. [ ] = gemeinsam auf einer Seite. wege/erst/wann/wunsch/text sind fest eingebaut.
+  ablauf: ['wege', 'erst', 'wann', 'abend', 'praes', 'kanal', 'inhalte', 'erfolg', 'wunsch', 'stand', 'fehlt', 'verein', 'sportarten', 'vereine', ['interesse', 'text']]
+};
+// Variante „Umfrage“ für den Tag der offenen Tür: nur die Fragen, ohne Fakten, ohne Zahlen für Eltern, ohne Live-Wand
+Object.assign(window.SC, {
+  fakten: [],
+  frage: 'Woher kennen Sie unsere Sportförderung?',
+  intro: 'Ein paar kurze Fragen, ganz anonym: Wie haben Sie von uns erfahren, und wie möchten Sie informiert werden? So können wir unsere Informationen gezielt verbessern.',
+  dauer: 'etwa 2–3 Minuten · einfach antippen',
+  teaser: [],
+  oeffentlicheUrl: 'https://egg-ste.github.io/Sportcheck/umfrage/',
+  abschlussTitel: 'Lust auf mehr?',
+  abschluss: 'Sprechen Sie uns heute gern direkt an. Mitte Januar laden wir zum Schnuppertraining in die Athletik-AGs ein.',
+  wand: false
+});
+
+</script>
+<style>
+/* VOICE   school open day: warm and welcoming for parents on their phones, calm for the team's analysis
+   IDEA    a friendly school sports day: a coral running track with hurdles, a race bib as the result, a scoreboard card on the wall
+   PICTURE the rounded coral track with white lanes, striped hurdles and a runner that moves with every answer
+   COLOUR  white, light blue and light mint/turquoise only, a deeper turquoise for buttons and numbers; red only inside the logo and for the "!" in Sport!Check (as in the Sport!Klasse logo)
+   TYPE    Montserrat ExtraBold (embedded, nothing loaded from outside) for hooks and numbers + system sans for text
+   LAYOUT  phone: logo bar, track card, one column of soft cards; wall: two white cards on blush; team: header, figures, panels */
+@font-face{font-family:"SC Mont";src:url(data:font/woff;base64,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) format("woff");font-weight:800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141818);--tint:light-dark(#eef7f9,#1a2326);--mintt:light-dark(#e7f6f1,#192421);--ink:light-dark(#2b2b2b,#eef2f1);--muted:light-dark(#66706f,#aebab8);--teal:light-dark(#1e7b6e,#7fd4c1);--onteal:light-dark(#fff,#0f1f1c);--sky:#bfdee6;--mint:#97d6c7;--blue:#6db3c6;--green:#4fae98;--red:#e30613;--card:light-dark(#fff,#1c2224);--line:light-dark(#dcebef,#2e3a3c);--sh:0 12px 32px rgba(30,123,110,.10),0 2px 8px rgba(43,43,43,.06);--d:"SC Mont","Montserrat",system-ui,sans-serif;--t:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--t);overflow-x:clip;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.demo{background:var(--ink);color:var(--bg);font-size:14px;padding:8px max(16px,5vw);display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.demo a{font-weight:700}
+.plate{display:inline-block;background:light-dark(transparent,#fff);border-radius:12px;padding:6px 8px;line-height:0}
+.logo{display:block;width:min(100%,330px);height:auto}
+.topbar{max-width:660px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pill b{color:var(--red)}
+.pill{font:800 15px/1 var(--d);background:var(--tint);color:var(--ink);padding:9px 14px;border-radius:999px;white-space:nowrap}
+.track{position:relative;max-width:628px;margin:0 16px;height:104px;border-radius:24px;background:linear-gradient(180deg,#7fd0bd,#4fae98);box-shadow:var(--sh);overflow:hidden}
+@media(min-width:660px){.track{margin:0 auto}}
+.track::before{content:"";position:absolute;inset:14px 0 10px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.5) 0 2px,transparent 2px 40px)}
+.course{position:absolute;left:0;top:0;bottom:0;transition:transform .8s cubic-bezier(.3,.9,.3,1)}
+.finish{position:absolute;top:0;bottom:0;width:14px;background:repeating-conic-gradient(#fff 0 25%,#2b2b2b 0 50%) 0 0/14px 14px;opacity:.9}
+.hurdle{position:absolute;bottom:10px;width:36px;height:56px;transform:translateX(-50%)}
+.hurdle>svg{display:block;width:36px;height:38px;position:absolute;bottom:0;left:0}
+.hurdle .ok{position:absolute;left:50%;top:0;width:18px;height:18px;transform:translateX(-50%);border-radius:50%;background:#fff;display:grid;place-items:center}
+.runner{position:absolute;left:100px;bottom:8px;width:46px;height:46px;transform:translateX(-50%);filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+.runner.hop{animation:hop .55s ease}
+@keyframes hop{0%{transform:translate(-50%,0)}45%{transform:translate(-50%,-26px) rotate(-6deg)}100%{transform:translate(-50%,0)}}
+.stage{position:relative;max-width:660px;margin:0 auto;padding:24px 16px 32px}
+.big{font:800 clamp(32px,8.6vw,50px)/1.08 var(--d);letter-spacing:-.02em;margin:4px 0 16px;text-wrap:balance}
+.mid{font:800 clamp(25px,6.4vw,34px)/1.15 var(--d);letter-spacing:-.01em;margin:4px 0 6px;text-wrap:balance}
+.lead{font-size:18px;margin:0 0 18px}
+.note,.hint{color:var(--muted);font-size:15px;margin:10px 0 0}
+.stickers{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.stickers span{font:800 15px/1 var(--d);padding:10px 14px;border-radius:999px;background:var(--sky);color:#2b2b2b;transform:rotate(-1.5deg)}
+.stickers span:nth-child(even){background:var(--mint);transform:rotate(1.2deg)}
+.meter{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-weight:700;font-size:15px;color:var(--muted)}
+.meter span:first-child{white-space:nowrap}
+.meter .bar{flex:1;height:8px;background:var(--tint);border-radius:99px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .5s ease}
+.btn{min-height:56px;border-radius:999px;font:700 17px/1.15 var(--t);padding:12px 20px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation;transition:transform .1s,box-shadow .2s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:var(--onteal);box-shadow:0 8px 18px rgba(30,123,110,.25)}
+.btn[disabled]{opacity:.4;cursor:default;box-shadow:none}
+.wide{width:100%;margin-top:20px}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 20px 20px;box-shadow:var(--sh)}
+.q{font-weight:700;margin:0;font-size:15px;color:var(--muted)}
+.hook{font:800 clamp(28px,7.6vw,40px)/1.1 var(--d);letter-spacing:-.015em;color:var(--teal);margin:6px 0 10px;text-wrap:balance}
+.ftext{font-size:20px;line-height:1.4;font-weight:600;margin:0 0 20px;text-wrap:pretty}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.more{border-top:1px solid var(--line);padding-top:14px}
+.more p{margin:0}
+.proof{display:flex;gap:16px;align-items:center;background:var(--tint);border-radius:16px;padding:12px 16px;margin-top:14px!important;font-size:16px;font-weight:600}
+.proof b{font:800 32px/1 var(--d);color:var(--teal);white-space:nowrap}
+.proof span{flex:1}
+.open .more{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.chip{text-align:left;min-height:48px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 16px/1.2 var(--t);padding:10px 16px;cursor:pointer;touch-action:manipulation}
+.chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
+.cg{font:700 13px/1.2 var(--t);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 0 -8px}
+.cg+.chips{margin-top:14px}
+.stufen{display:flex;flex-direction:column;gap:10px;margin:18px 0 10px}
+.chip.gross{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border-radius:18px;padding:14px 18px;font-size:17px}
+.chip.gross small{font-weight:500;font-size:14px;opacity:.75}
+.stufe .detail{margin:8px 0 4px 12px;padding:2px 0 4px 14px;border-left:3px solid var(--mint)}
+.stufe .detail .hint{margin:4px 0 0}
+.stufe .detail .chips{margin-top:8px}
+.mahnung{color:var(--teal);font-weight:600;text-align:center;margin:12px 0 -6px}
+.danke{text-align:center;margin:8px 0 18px}
+.danke img{display:block;width:min(240px,64%);margin:0 auto 14px}
+.danke .big{margin:0 0 8px}
+.chips.stack{flex-direction:column;align-items:stretch}
+.chips.stack .chip{text-align:left;border-radius:18px;padding:12px 18px}
+.qsub{font:800 21px/1.2 var(--d);margin:30px 0 4px;text-wrap:balance}
+.skala{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0 6px}
+.chip.sk{padding:0;font:800 22px/1 var(--d);min-height:56px;border-radius:16px}
+.sk-ends{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.rz{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.rz-l{font-weight:700;margin:0}
+.rz .chips{margin-top:8px}
+.rz .chip{min-height:44px;font-size:15px;padding:8px 14px}
+label.lbl{display:block;font-weight:700;margin:22px 0 6px}
+textarea,input.txt{width:100%;font:16px/1.4 var(--t);padding:12px 14px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}
+textarea{resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.bib{position:relative;background:#fff;color:#2b2b2b;border-radius:22px;text-align:center;max-width:360px;margin:8px auto 22px;box-shadow:var(--sh);border:1px solid #dcebef;overflow:hidden}
+.bib-top b{color:var(--red)}
+.bib-top{background:#97d6c7;color:#2b2b2b;font:800 15px/1 var(--d);padding:12px 12px 11px}
+.pin{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #b8cfd4}
+.p1{top:48px;left:12px}.p2{top:48px;right:12px}.p3{bottom:12px;left:12px}.p4{bottom:12px;right:12px}
+.bibnum{font:800 96px/1 var(--d);letter-spacing:-.03em;color:#1e7b6e;margin:16px 0 0}
+.level{font:800 26px/1.15 var(--d);margin:4px 0 12px}
+.bib img{width:220px;max-width:80%;height:auto;margin:0 auto 18px;display:block}
+.center{text-align:center}
+.cta{background:var(--tint);border-radius:22px;padding:20px;margin-top:20px}
+.cta h3{font:800 24px/1.15 var(--d);margin:0 0 6px;color:var(--teal)}
+.cta p{margin:0 0 14px}
+.confetti{position:absolute;inset:0 0 auto;height:0;pointer-events:none}
+.confetti i{position:absolute;top:-10px;width:9px;height:14px;border-radius:3px;animation:fall 1.9s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{from{transform:translateY(0) rotate(0);opacity:1}to{transform:translateY(560px) rotate(540deg);opacity:0}}
+.foot{max-width:660px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:14px}
+.foot a{margin-right:14px}
+/* Live-Wand */
+#wand{min-height:100svh;background:linear-gradient(135deg,var(--tint),var(--mintt));padding:clamp(16px,2.4vw,40px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,2.4vw,40px)}
+.w-card{background:var(--card);border-radius:32px;box-shadow:var(--sh);padding:clamp(22px,3vw,52px);display:flex;flex-direction:column;gap:clamp(14px,1.8vw,28px)}
+.w-left{justify-content:space-between}
+.w-left .logo{width:min(100%,clamp(280px,30vw,520px))}
+.w-title{font:800 clamp(40px,4.4vw,84px)/1.06 var(--d);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.w-qr{display:flex;gap:clamp(16px,2vw,32px);align-items:center;background:var(--mintt);border-radius:24px;padding:clamp(14px,1.6vw,24px)}
+#qr{flex:none;background:#fff;border-radius:16px;padding:8px}
+#qr svg{width:clamp(150px,14vw,260px);height:auto;display:block}
+.w-qr p{margin:0;font:800 clamp(22px,2.1vw,38px)/1.2 var(--d);color:var(--teal)}
+.score{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:clamp(12px,1.6vw,24px)}
+.s-num{font:800 clamp(80px,min(8vw,16vh),160px)/.9 var(--d);letter-spacing:-.03em;color:var(--teal)}
+.score span:last-child{font-size:clamp(20px,1.8vw,32px);font-weight:700}
+.w-block h2{font-size:clamp(16px,1.3vw,24px);margin:0 0 8px;color:var(--muted);font-weight:700}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:14px;align-items:center;margin:8px 0}
+.w-block .row{font-size:clamp(16px,1.3vw,24px);margin:6px 0}
+.rt{height:clamp(14px,1.3vw,22px);background:var(--tint);border-radius:99px;overflow:hidden}
+.rt i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .9s ease}
+.rv{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ticker{margin-top:auto;border-top:1px solid var(--line);padding-top:clamp(12px,1.4vw,22px);font-size:clamp(17px,1.4vw,26px);min-height:2.7em;margin-bottom:0}
+.ticker span{color:var(--teal);font-weight:800;margin-right:10px}
+.ticker b{font-weight:600;transition:opacity .4s}
+.w-stand{font-size:14px;color:var(--muted);margin:0}
+@media(max-width:900px){#wand{grid-template-columns:1fr}.w-qr{flex-direction:column;align-items:flex-start}}
+/* Team-Auswertung */
+.a-head{max-width:1240px;margin:0 auto;padding:20px max(16px,5vw) 18px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.a-head .plate{margin-bottom:14px}
+.a-head h1{font:800 clamp(26px,3.6vw,42px)/1.12 var(--d);letter-spacing:-.015em;margin:0;max-width:24em;text-wrap:balance}
+.a-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.a-tools label{font-size:14px;font-weight:700;display:grid;gap:4px}
+select{font:16px var(--t);min-height:48px;padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:80vw}
+.a-tools .btn{min-height:48px}
+.a-band{background:linear-gradient(180deg,var(--tint),var(--mintt))}
+.wrap{max-width:1240px;margin:0 auto;padding:24px max(16px,5vw) 40px}
+.gate{max-width:440px;margin:24px auto 48px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--sh)}
+.gate h2{font:800 26px/1.15 var(--d);margin:0 0 8px}
+.gate p{margin:0 0 14px}
+.err{color:var(--red);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:var(--sh)}
+.kpi b{display:block;font:800 clamp(30px,3.6vw,42px)/1 var(--d);letter-spacing:-.02em;color:var(--teal);margin-bottom:6px;overflow-wrap:anywhere}
+.kpi span{font-size:15px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:16px}
+.panel{background:var(--card);border-radius:20px;padding:18px 20px 14px;margin-bottom:16px;box-shadow:var(--sh)}
+.panel h2{font-size:20px;margin:0 0 4px}
+.panel .hint{margin:0 0 10px}
+.panel h2.sub{font-size:17px;margin:18px 0 2px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:6px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.a .row{grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.4em;font-size:15px;margin:9px 0}
+.a .rt{height:14px;background:var(--tint);display:flex}
+.a .rt i{background:var(--blue);border-radius:0}.a .rt i+i{background:var(--green)}.a .rt i+i+i{background:var(--teal)}
+.a-sec{font:800 24px/1.2 var(--d);margin:10px 0 12px}
+.avg{margin:0 0 6px}.avg b{font:800 34px/1 var(--d);color:var(--teal);margin-right:6px}
+.pair .rt{height:9px;margin:2px 0;background:var(--tint)}
+.pair .rt i{border-radius:99px;background:var(--blue)}
+.pair .rt.g i{background:var(--green)}
+.pair .rv{font-size:14px;line-height:1.25}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.heat td.num{text-align:center;font-weight:700;border:3px solid var(--card);border-radius:8px}
+.heat th{white-space:normal;vertical-align:bottom;min-width:6.5em}
+#a-jtab th{white-space:normal}
+.texte{margin:0;padding-left:20px}
+.texte li{margin:6px 0}
+.copyout{width:100%;margin-top:10px;min-height:10em}
+@media(max-width:600px){.a .row{grid-template-columns:minmax(0,1fr) 4.6em}.a .row .rl{grid-column:1/-1;margin-bottom:-6px}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.6em}table{font-size:13px}th,td{padding:6px 6px}}
+@media(max-width:480px){.pill{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden><span>Demo mit Beispieldaten – Antworten bleiben auf diesem Gerät.</span><a href="#">Eltern</a><a href="#wand">Live-Wand</a><a href="#team">Team-Auswertung</a></div>
+
+<section id="eltern" class="view" hidden>
+  <header class="topbar"><span class="plate"><img class="logo lsf" alt="Sportförderung Gymnasium Norf"></span><span class="pill">Sport<b>!</b>Check</span></header>
+  <div class="track" aria-hidden="true">
+    <div class="course" id="course"><div id="hurdles"></div><span class="finish" id="finish"></span></div>
+    <svg class="runner" id="runner" viewBox="0 0 38 38"><circle cx="24" cy="6" r="4.6" fill="#fff"/><path d="M22 12 L16 22 M18 16 L25 19 L30 14 M18 16 L11 14 M16 22 L22 27 L20 35 M16 22 L9 29 L3 28" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+  </div>
+  <main class="stage" id="stage" aria-live="polite"></main>
+  <footer class="foot" id="foot"></footer>
+</section>
+
+<section id="wand" class="view" hidden>
+  <div class="w-card w-left">
+    <span class="plate"><img class="logo lsf" alt="Sportförderung Gymnasium Norf"></span>
+    <h1 class="w-title" id="w-title"></h1>
+    <div class="w-qr"><div id="qr"></div><p id="w-text"></p></div>
+  </div>
+  <div class="w-card">
+    <div class="score"><span class="s-num" id="w-n">0</span><span>Eltern haben mitgemacht</span></div>
+    <div class="w-block"><h2>Das war den meisten neu</h2><div id="w-facts"></div></div>
+    <div class="w-block"><h2>So haben Eltern von uns erfahren</h2><div id="w-kan"></div></div>
+    <p class="ticker"><span>Wussten Sie schon?</span><b id="w-tick"></b></p>
+    <p class="w-stand" id="w-stand"></p>
+  </div>
+</section>
+
+<section id="team" class="view a" hidden>
+  <header class="a-head">
+    <div><span class="plate"><img class="logo lsf" alt="Sportförderung Gymnasium Norf"></span><h1 id="a-title">Sport!Check · Team-Auswertung</h1></div>
+    <div class="a-tools" id="a-tools" hidden>
+      <label for="a-anlass">Anlass<select id="a-anlass"></select></label>
+      <button class="btn" id="a-neu" type="button">Aktualisieren</button>
+      <button class="btn" id="a-copy" type="button">Zusammenfassung kopieren</button>
+      <button class="btn" id="a-aus" type="button">Abmelden</button>
+    </div>
+  </header>
+  <div class="a-band">
+    <form class="gate" id="a-gate" hidden>
+      <h2>Nur für das Team</h2>
+      <p>Die Auswertung ist geschützt. Bitte den Team-Schlüssel eingeben – er wird nur auf diesem Gerät gespeichert.</p>
+      <label class="lbl" for="a-key">Team-Schlüssel</label>
+      <input class="txt" id="a-key" type="password" autocomplete="current-password" required>
+      <p class="err" id="a-err" hidden></p>
+      <button class="btn primary wide" type="submit">Auswertung öffnen</button>
+    </form>
+    <div class="wrap" id="a-body" hidden>
+      <textarea class="copyout" id="a-out" readonly hidden></textarea>
+      <div class="kpis" id="a-kpis"></div>
+      <div class="grid2">
+        <section class="panel"><h2>Was war vorher bekannt?</h2><p class="hint">Anteil der Eltern je Fakt, sortiert vom unbekanntesten.</p><div class="legend"><span><i style="background:var(--blue)"></i>Wusste ich vorher</span><span><i style="background:var(--green)"></i>Neu für mich</span></div><div id="a-fakten"></div></section>
+        <section class="panel"><h2>Wo erfahren – wo gewünscht?</h2><p class="hint">Große Lücke heißt: Eltern wünschen sich Infos dort, wo wir noch zu wenig präsent sind.</p><div class="legend"><span><i style="background:var(--blue)"></i>Erfahren über</span><span><i style="background:var(--green)"></i>Gewünscht</span></div><div id="a-wege"></div><p class="hint" id="a-mund"></p></section>
+      </div>
+      <div class="grid2">
+        <section class="panel"><h2>Wer macht Eltern auf uns aufmerksam?</h2><p class="hint">Erster Kontakt zeigt, welcher Weg Eltern zu uns bringt. Insgesamt zeigt, was später dazukommt.</p><div class="legend"><span><i style="background:var(--blue)"></i>Erster Kontakt</span><span><i style="background:var(--green)"></i>Insgesamt genannt</span></div><div id="a-erst"></div></section>
+        <section class="panel"><h2>Wann und über welchen Hebel?</h2><p class="hint">Wann Eltern zum ersten Mal von der Sport!Klasse gehört haben.</p><div id="a-wann"></div><h2 class="sub">Anteil der Eltern je Hebel</h2><p class="hint">Mindestens ein Weg aus dieser Gruppe genannt.</p><div id="a-gruppen"></div></section>
+      </div>
+      <h2 class="a-sec">Weitere Fragen</h2>
+      <div class="grid2" id="a-fragen"></div>
+      <section class="panel"><h2>Was kommt über welchen Weg an?</h2><p class="hint">Anteil, der den Fakt vorher kannte – nach Informationsweg. Nur Wege mit mindestens 3 Antworten.</p><div class="scroll"><table class="heat" id="a-heat"></table></div></section>
+      <div class="grid2">
+        <section class="panel" id="a-jahre"><h2>Jahresvergleich</h2><div class="scroll"><table id="a-jtab"></table></div></section>
+        <section class="panel"><h2>Was möchten Eltern noch wissen?</h2><ul class="texte" id="a-texte"></ul></section>
+      </div>
+      <p class="hint">Die Google-Tabelle enthält dieselbe Auswertung mit Diagrammen und lässt sich als Excel-Datei herunterladen.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+/* QR-Code-Erzeugung: QRCode for JavaScript, (c) 2009 Kazuhiko Arase, MIT-Lizenz (aus qrcode-terminal) */
+var QRLib=(function(){var M={};function require(p){return M[p.replace('./','')].exports;}
+M['QRMode']={exports:{}};(function(module,exports){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+})(M['QRMode'],M['QRMode'].exports);
+M['QRErrorCorrectLevel']={exports:{}};(function(module,exports){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+})(M['QRErrorCorrectLevel'],M['QRErrorCorrectLevel'].exports);
+M['QRMaskPattern']={exports:{}};(function(module,exports){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+})(M['QRMaskPattern'],M['QRMaskPattern'].exports);
+M['QRMath']={exports:{}};(function(module,exports){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+})(M['QRMath'],M['QRMath'].exports);
+M['QRPolynomial']={exports:{}};(function(module,exports){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+})(M['QRPolynomial'],M['QRPolynomial'].exports);
+M['QR8bitByte']={exports:{}};(function(module,exports){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+})(M['QR8bitByte'],M['QR8bitByte'].exports);
+M['QRUtil']={exports:{}};(function(module,exports){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+})(M['QRUtil'],M['QRUtil'].exports);
+M['QRRSBlock']={exports:{}};(function(module,exports){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+})(M['QRRSBlock'],M['QRRSBlock'].exports);
+M['QRBitBuffer']={exports:{}};(function(module,exports){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+})(M['QRBitBuffer'],M['QRBitBuffer'].exports);
+M['index']={exports:{}};(function(module,exports){
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+})(M['index'],M['index'].exports);
+return {QRCode:M['index'].exports,Level:M['QRErrorCorrectLevel'].exports};})();
+
+</script>
+<script>
+{
+const C = window.SC;
+const DEMO = !C.apiUrl || /[?&]demo\b/.test(location.search);   // ?demo = Vorführmodus mit Beispieldaten, schreibt nichts in die Tabelle
+const N = C.fakten.length;
+const LOGO_SF = 'data:image/png;base64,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';
+const LOGO_SK = 'data:image/png;base64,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';
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const st = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const de = (x, d = 1) => Number(x).toLocaleString('de-DE', { maximumFractionDigits: d });
+const lab = (list, id) => (list.find(x => x.id === id) || {}).label || id;
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FR = Object.fromEntries((C.fragen || []).map(q => [q.id, q]));
+const META = {
+  fakten: Object.fromEntries(C.fakten.map(f => [f.id, f.kurz])),
+  kanaele: Object.fromEntries(C.kanaele.map(k => [k.id, k.label])),
+  wunsch: Object.fromEntries(C.wunsch.map(w => [w.id, w.label])),
+  wann: Object.fromEntries(C.wann.map(w => [w.id, w.label])),
+  gruppe: Object.fromEntries(C.kanaele.filter(k => k.gruppe).map(k => [k.id, k.gruppe])),
+  fragen: (C.fragen || []).map(q => ({ id: q.id, typ: q.typ, kurz: q.kurz,
+    optionen: q.typ === 'skala' ? { 1: '1', 2: '2', 3: '3', 4: '4', 5: '5' } : Object.fromEntries((q.optionen || []).map(o => [o.id, o.label])),
+    zeilen: Object.fromEntries((q.zeilen || []).map(z => [z.id, z.label])) }))
+};
+
+/* Auswertung – identisch mit auswerten() in Code.gs */
+function auswerten(zeilen, anlass, meta) {
+  meta = meta || {};
+  const gruppe = meta.gruppe || {}, fr = meta.fragen || [];
+  const res = { ok: true, anlass, n: 0, summeBekannt: 0, fakten: {}, kanaele: {}, wunsch: {}, kreuz: {}, erst: {}, wann: {}, gruppen: {}, fragen: {}, anlaesse: [] };
+  fr.forEach(q => { res.fragen[q.id] = { n: 0, werte: {}, summe: 0, zeilen: {} }; });
+  const je = {};
+  const plus = (o, k) => { o[k] = (o[k] || 0) + 1; };
+  const fakt = id => (res.fakten[id] = res.fakten[id] || { bekannt: 0, neu: 0, unklar: 0 });
+  zeilen.forEach(r => {
+    const a = je[r.anlass] = je[r.anlass] || { anlass: r.anlass, n: 0, bekannt: 0, gefragt: 0, erstmals: 0 };
+    a.n++; a.bekannt += r.bekannt.length; a.gefragt += r.bekannt.length + r.neu.length + r.unklar.length;
+    if (r.kanaele.indexOf('erstmals') > -1) a.erstmals++;
+    if (r.anlass !== anlass) return;
+    res.n++; res.summeBekannt += r.bekannt.length;
+    r.bekannt.forEach(f => { fakt(f).bekannt++; });
+    r.neu.forEach(f => { fakt(f).neu++; });
+    r.unklar.forEach(f => { fakt(f).unklar++; });
+    r.kanaele.forEach(k => {
+      plus(res.kanaele, k);
+      const x = res.kreuz[k] = res.kreuz[k] || { _n: 0 };
+      x._n++;
+      r.bekannt.forEach(f => plus(x, f));
+    });
+    r.wunsch.forEach(w => plus(res.wunsch, w));
+    if (r.erst) plus(res.erst, r.erst);
+    if (r.wann) plus(res.wann, r.wann);
+    const gs = {};
+    r.kanaele.forEach(k => { if (gruppe[k]) gs[gruppe[k]] = 1; });
+    Object.keys(gs).forEach(g => plus(res.gruppen, g));
+    fr.forEach(q => {
+      const v = (r.antworten || {})[q.id], f = res.fragen[q.id];
+      if (v == null || v === '' || (Array.isArray(v) && !v.length) || (q.typ === 'raster' && (typeof v !== 'object' || !Object.keys(v).length))) return;
+      f.n++;
+      if (q.typ === 'mehr') v.forEach(x => plus(f.werte, x));
+      else if (q.typ === 'raster') Object.keys(v).forEach(z => { const zz = f.zeilen[z] = f.zeilen[z] || { _n: 0 }; zz._n++; plus(zz, v[z]); });
+      else { plus(f.werte, v); if (q.typ === 'skala') f.summe += Number(v); }
+    });
+  });
+  res.anlaesse = Object.keys(je).map(k => je[k]);
+  return res;
+}
+
+/* Beispieldaten (nur Demo-Modus) */
+const zufall = seed => { let s = seed; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+const P_F = [.72, .4, .3, .45, .38, .22, .35, .18, .2, .5];
+const P_K = { sportlehrkraft: .14, grundschule: .16, verein: .24, sportklasse: .3, schule: .2, bekannte: .3, infoabend: .28, homepage: .3, instagram: .16, zeitung: .07, norfbach: .1, radio: .03 };
+const P_W = { sportlehrkraft: .34, grundschule: .38, verein: .32, sportklasse: .3, infoabend: .28, homepage: .44, instagram: .36, zeitung: .06, schnupper: .4, video: .3, anderes: .03 };
+const P_WANN = [['frueh', .3], ['sommer', .25], ['herbst', .35], ['heute', .1]];
+const TEXTE = ['Wie viele Plätze hat die Sport!Klasse?', 'Gibt es ein Probetraining?', 'Wie läuft das mit Fehlzeiten bei Wettkämpfen?', 'Kann mein Kind auch ohne Verein in die Sport!Klasse?'];
+const wennOk = (w, a) => !w || Object.keys(w).every(k => [].concat(w[k]).includes(a[k]));
+function beispielAntworten(r) {
+  const a = {};
+  (C.fragen || []).forEach(q => {
+    if (!wennOk(q.wenn, a)) return;
+    if (q.typ === 'eins') a[q.id] = q.optionen[Math.min(q.optionen.length - 1, Math.floor(r() * r() * q.optionen.length * 1.7))].id;
+    else if (q.typ === 'mehr') {
+      const allein = q.optionen.find(o => o.allein), w = q.optionen.filter(o => !o.allein && r() < .28).map(o => o.id);
+      a[q.id] = w.length ? w : allein ? [allein.id] : [];
+    } else if (q.typ === 'skala') a[q.id] = 2 + Math.floor(r() * 3.99);
+    else if (q.typ === 'raster') { a[q.id] = {}; q.zeilen.forEach(z => { a[q.id][z.id] = q.optionen[Math.floor(r() * q.optionen.length)].id; }); }
+  });
+  return a;
+}
+function beispiel(anlass, n, seed, plus) {
+  const r = zufall(seed), out = [];
+  for (let i = 0; i < n; i++) {
+    let kan = Object.keys(P_K).filter(k => r() < P_K[k]);
+    if (!kan.length || r() < .07) kan = ['erstmals'];
+    const hilft = (kan.includes('homepage') ? .15 : 0) + (kan.includes('infoabend') ? .2 : 0) + plus - (kan[0] === 'erstmals' ? .3 : 0);
+    const bekannt = [], neu = [], unklar = [];
+    C.fakten.forEach((f, j) => (r() < P_F[j % P_F.length] + hilft ? bekannt : neu).push(f.id));
+    const erst = kan[0] === 'erstmals' ? 'erstmals' : kan[Math.floor(r() * kan.length)];
+    let wann = 'heute';
+    if (erst !== 'erstmals') { let x = r() * .9; wann = P_WANN.find(w => (x -= w[1]) < 0)?.[0] || 'herbst'; }
+    out.push({ anlass, bekannt, neu, unklar, kanaele: kan, erst, wann, wunsch: Object.keys(P_W).filter(k => r() < P_W[k]),
+      antworten: beispielAntworten(r), text: r() < .12 ? TEXTE[Math.floor(r() * TEXTE.length)] : '' });
+  }
+  return out;
+}
+const VORJAHR = 'Tag der offenen Tür 2025 (Beispiel)';
+const demoLive = [];
+const demoZeilen = () => [...beispiel(C.anlass, 41, 7, 0), ...beispiel(VORJAHR, 36, 11, -.1), ...demoLive, ...st.get('sc-demo', [])];
+
+async function statistik(anlass, key) {
+  if (DEMO) {
+    const z = demoZeilen(), s = auswerten(z, anlass, META);
+    if (!key) return { ok: true, anlass: s.anlass, n: s.n, summeBekannt: s.summeBekannt, fakten: s.fakten, kanaele: s.kanaele };
+    s.texte = z.filter(x => x.anlass === anlass && x.text).map(x => x.text);
+    return s;
+  }
+  const r = await fetch(C.apiUrl + '?anlass=' + encodeURIComponent(anlass) + (key ? '&key=' + encodeURIComponent(key) : ''), { cache: 'no-store' });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Fehler');
+  return j;
+}
+let sendet = false;
+async function senden() {
+  if (DEMO || sendet) return;
+  const q = st.get('sc-queue', []);
+  if (!q.length) return;
+  sendet = true;
+  try {
+    while (q.length) {
+      const r = await fetch(C.apiUrl, { method: 'POST', body: JSON.stringify(q[0]) });
+      if (!r.ok) break;
+      q.shift(); st.set('sc-queue', q);
+    }
+  } catch (e) { /* kein Netz: wird später erneut gesendet */ } finally { sendet = false; }
+}
+
+/* ---------- Eltern ---------- */
+const SEITEN = (C.ablauf || ['wege', 'erst', 'wann', 'wunsch', 'text']).map(x => [].concat(x));
+const P = SEITEN.length, ZIEL = N + 1 + P;   // Schritte: 0 Start · 1…N Fakten · N+1… Fragen-Seiten · ZIEL Ergebnis
+const neuerLauf = () => ({ schritt: 0, antw: {}, kan: new Set(), wun: new Set(), erst: '', wann: '', a: {}, offen: {}, rk: {}, rk0: {}, t0: 0, stats: null, bekannt: [] });
+let S = neuerLauf();
+const stage = $('#stage');
+const STUFEN = ['Neu am Start', 'Gut aufgewärmt', 'Im Training', 'Fast im Kader', 'Kader-Niveau'];
+const stufe = k => k === N ? STUFEN[4] : k === 0 ? STUFEN[0] : k / N <= 1 / 3 ? STUFEN[1] : k / N <= 2 / 3 ? STUFEN[2] : STUFEN[3];
+const HUERDE = '<svg viewBox="0 0 36 38"><rect x="0" y="1" width="36" height="10" rx="2.5" fill="#fff"/><rect x="6" y="1" width="6" height="10" fill="#2b2b2b"/><rect x="18" y="1" width="6" height="10" fill="#2b2b2b"/><rect x="30" y="1" width="6" height="10" rx="2" fill="#2b2b2b"/><rect x="4" y="11" width="4" height="22" fill="#fff"/><rect x="28" y="11" width="4" height="22" fill="#fff"/><rect x="0" y="33" width="12" height="5" rx="2.5" fill="#fff"/><rect x="24" y="33" width="12" height="5" rx="2.5" fill="#fff"/></svg>';
+const HAKEN = '<span class="ok"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 6.5 L5 9 L10 3" stroke="#1e7b6e" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+const ABST = 120, START = 180, LAEUFER = 100;
+function bahn() {
+  const k = Object.keys(S.antw).length;
+  $('#hurdles').innerHTML = C.fakten.map((f, i) => `<span class="hurdle${i < k ? ' done' : ''}" style="left:${START + i * ABST}px">${i < k ? HAKEN : ''}${HUERDE}</span>`).join('');
+  const ziel = START + N * ABST - 40;
+  $('#finish').style.left = ziel + 'px';
+  $('#course').style.transform = `translateX(${S.schritt >= ZIEL ? LAEUFER - ziel : -k * ABST}px)`;
+  if (S.sprung && !ruhig) { const r = $('#runner'); r.classList.remove('hop'); void r.offsetWidth; r.classList.add('hop'); }
+  S.sprung = false;
+}
+function zeige(html) {
+  stage.innerHTML = html;
+  $('#foot').hidden = S.schritt !== 0;
+  bahn();
+  if (!S.schritt) return;
+  const h = stage.querySelector('h2');
+  if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  window.scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' });
+}
+function beleg(id, a) {
+  const f = S.stats && S.stats.fakten[id];
+  const n = f ? f.bekannt + f.neu + (f.unklar || 0) : 0;
+  if (n < C.mindestAntworten) return '<p class="proof"><span>Sie gehören zu den Ersten, die mitmachen – danke!</span></p>';
+  const p = a === 'ja' ? pct(f.bekannt, n) : pct(f.neu, n);
+  return `<p class="proof"><b>${p} %</b><span>${a === 'ja' ? 'der Eltern wussten das auch vorher.' : 'der Eltern war das bisher auch neu.'}</span></p>`;
+}
+const chips = (liste, set, grp) => liste.map(x => `<button type="button" class="chip" data-grp="${grp}" data-id="${esc(x.id)}" aria-pressed="${set.has(x.id)}">${esc(x.label)}</button>`).join('');
+const gruppiert = (liste, set, grp) => Object.keys(C.gruppen).map(g => `<p class="cg">${esc(C.gruppen[g])}</p><div class="chips">${chips(liste.filter(x => x.gruppe === g), set, grp)}</div>`).join('') +
+  `<p class="cg">Sonst</p><div class="chips">${chips(liste.filter(x => !x.gruppe), set, grp)}</div>`;
+/* Erst Oberbegriff, dann Details: Gruppen mit mindestens zwei Einträgen klappen beim Antippen auf */
+function stufenwahl(liste, set, grp, def) {
+  const offen = S.offen[grp] = S.offen[grp] || new Set();
+  const gesehen = new Set(), teile = [];
+  const gross = (attrs, label, info, an) => `<button type="button" class="chip gross" data-grp="${grp}" ${attrs} aria-pressed="${an}">${esc(label)}${info ? `<small>${esc(info)}</small>` : ''}</button>`;
+  liste.forEach(x => {
+    const g = x.gruppe, mit = g ? liste.filter(y => y.gruppe === g) : [];
+    if (!g || mit.length < 2 || !def[g]) { teile.push(gross(`data-id="${esc(x.id)}"`, x.label, '', set.has(x.id))); return; }
+    if (gesehen.has(g)) return;
+    gesehen.add(g);
+    const auf = offen.has(g);
+    teile.push(`<div class="stufe">${gross(`data-gruppe="${g}" aria-expanded="${auf}"`, def[g].label, def[g].info, auf)}
+      <div class="detail" data-fuer="${grp}:${g}"${auf ? '' : ' hidden'}><p class="hint">Genauer – bitte antippen:</p><div class="chips">${chips(mit, set, grp)}</div></div></div>`);
+  });
+  return `<div class="stufen">${teile.join('')}</div>`;
+}
+const gruppenOk = (grp, liste, set) => [...(S.offen[grp] || [])].every(g => liste.some(x => x.gruppe === g && set.has(x.id)));
+/* Raster als „Welche kennen Sie?“ + Detail je Zeile */
+function rasterStufen(q) {
+  const sel = S.rk[q.id] = S.rk[q.id] || new Set(), wert = S.a[q.id] || {};
+  return `<div class="stufen">${q.zeilen.map(z => `<div class="stufe"><button type="button" class="chip gross" data-grp="rz:${q.id}" data-zeile="${z.id}" aria-pressed="${sel.has(z.id)}">${esc(z.label)}</button>
+    <div class="detail" data-fuer="rz:${q.id}:${z.id}"${sel.has(z.id) ? '' : ' hidden'}><p class="hint">${esc(q.detail || 'Genauer:')}</p>
+    <div class="chips">${chips(q.optionen.slice(1).map(o => ({ id: o.id, label: o.kurz || o.label })), new Set([wert[z.id]]), 'r:' + q.id + ':' + z.id)}</div></div></div>`).join('')}
+    <button type="button" class="chip gross" data-grp="rz:${q.id}" data-zeile="_keine" aria-pressed="${!!S.rk0[q.id]}">${esc(q.keine || 'Keine davon')}</button></div>`;
+}
+const rasterOk = q => [...(S.rk[q.id] || [])].every(z => (S.a[q.id] || {})[z]);
+function seiteOk(ids) {
+  return ids.every(id => {
+    if (id === 'wege') return S.kan.size > 0 && gruppenOk('kan', C.kanaele, S.kan);
+    if (id === 'wunsch') return gruppenOk('wun', C.wunsch, S.wun);
+    if (FR[id] && FR[id].typ === 'raster' && FR[id].stufen) return rasterOk(FR[id]);
+    return true;
+  });
+}
+function knopfPruefen() {
+  const w = $('#seite-weiter'), h = $('#seite-hinweis');
+  if (!w) return;
+  const ids = seiteVon(S.schritt).filter(aktiv), ok = seiteOk(ids);
+  w.disabled = !ok;
+  const angefangen = Object.values(S.offen).some(o => o.size) || Object.values(S.rk).some(r => r.size);
+  if (h) h.hidden = ok || !angefangen;
+}
+const meter = (txt, anteil) => `<div class="meter"><span>${txt}</span><span class="bar"><i style="width:${anteil}%"></i></span></div>`;
+function konfetti() {
+  if (ruhig) return '';
+  const r = zufall(Date.now() % 9999 + 1), farben = ['#bfdee6', '#97d6c7', '#6db3c6', '#4fae98', '#1e7b6e'];
+  return '<div class="confetti" aria-hidden="true">' + Array.from({ length: 28 }, (_, i) =>
+    `<i style="left:${Math.round(r() * 94)}%;background:${farben[i % 5]};animation-delay:${Math.round(r() * 500)}ms"></i>`).join('') + '</div>';
+}
+
+/* Fragen-Seiten */
+const seiteVon = s => SEITEN[s - N - 1] || [];
+function aktiv(id) {
+  if (id === 'erst') return !S.kan.has('erstmals') && S.kan.size > 1;
+  if (id === 'wann') return !S.kan.has('erstmals');
+  if (FR[id]) return wennOk(FR[id].wenn, S.a);
+  return true;
+}
+const letzteSeite = s => s - N - 1 === P - 1;
+const autoWeiter = (ids, s) => !letzteSeite(s) && ids.length === 1 && (ids[0] === 'erst' || ids[0] === 'wann' || (FR[ids[0]] && ['eins', 'skala'].includes(FR[ids[0]].typ)));
+function teil(id, erster) {
+  const H = t => erster ? `<h2 class="mid">${esc(t)}</h2>` : `<h3 class="qsub">${esc(t)}</h3>`;
+  const alle = '<p class="hint">Alles antippen, was passt</p>', eins = '<p class="hint">Bitte eins antippen</p>';
+  if (id === 'wege') return H('Wie haben Sie von unserer Sportförderung erfahren?') + alle + (C.gruppenEltern ? stufenwahl(C.kanaele, S.kan, 'kan', C.gruppenEltern) : gruppiert(C.kanaele, S.kan, 'kan'));
+  if (id === 'erst') return H('Und wo haben Sie zuerst von uns gehört?') + eins + `<div class="chips">${chips(C.kanaele.filter(k => S.kan.has(k.id)), new Set([S.erst]), 'erst')}</div>`;
+  if (id === 'wann') return H('Wann haben Sie zum ersten Mal von der Sport!Klasse gehört?') + eins + `<div class="chips">${chips(C.wann, new Set([S.wann]), 'wann')}</div>`;
+  if (id === 'wunsch') return H('Wie möchten Sie über die Sport!Klasse informiert werden?') + alle + (C.wunschGruppen ? stufenwahl(C.wunsch, S.wun, 'wun', C.wunschGruppen) : `<div class="chips">${chips(C.wunsch, S.wun, 'wun')}</div>`);
+  if (id === 'text') return `<label class="lbl" for="sc-text">Möchten Sie uns noch etwas fragen oder mitteilen? <span class="hint">(optional)</span></label>
+    <textarea id="sc-text" rows="3" maxlength="500"></textarea><input class="hp" id="sc-hp" tabindex="-1" autocomplete="off" aria-hidden="true">`;
+  const q = FR[id];
+  if (!q) return '';
+  const g = 'q:' + id;
+  if (q.typ === 'eins') return H(q.titel) + `<div class="chips stack">${chips(q.optionen, new Set([S.a[id]]), g)}</div>`;
+  if (q.typ === 'mehr') return H(q.titel) + alle + `<div class="chips">${chips(q.optionen, S.a[id] || new Set(), g)}</div>`;
+  if (q.typ === 'skala') return H(q.titel) + `<div class="skala" role="group" aria-label="${esc(q.links)} (1) bis ${esc(q.rechts)} (5)">${[1, 2, 3, 4, 5].map(v =>
+      `<button type="button" class="chip sk" data-grp="${g}" data-id="${v}" aria-pressed="${S.a[id] === v}">${v}</button>`).join('')}</div>
+    <div class="sk-ends"><span>${esc(q.links)}</span><span>${esc(q.rechts)}</span></div>`;
+  if (q.typ === 'raster' && q.stufen) return H(q.titel) + alle + rasterStufen(q);
+  if (q.typ === 'raster') return H(q.titel) + q.zeilen.map(z => `<div class="rz"><p class="rz-l">${esc(z.label)}</p>
+    <div class="chips">${chips(q.optionen, new Set([(S.a[id] || {})[z.id]]), 'r:' + id + ':' + z.id)}</div></div>`).join('');
+  return '';
+}
+/* Nächster Schritt; Seiten ohne passende Frage werden übersprungen */
+function weiter() {
+  S.schritt++;
+  if (S.kan.has('erstmals')) { S.erst = 'erstmals'; S.wann = 'heute'; }
+  else if (S.kan.size === 1) S.erst = [...S.kan][0];
+  else if (S.erst && !S.kan.has(S.erst)) S.erst = '';
+  Object.keys(S.a).forEach(id => { if (FR[id] && !wennOk(FR[id].wenn, S.a)) delete S.a[id]; });
+  while (S.schritt > N && S.schritt < ZIEL && !seiteVon(S.schritt).some(aktiv)) S.schritt++;
+}
+
+function eltern() {
+  const s = S.schritt;
+  if (s === 0) return zeige(`<h1 class="big">${esc(C.frage)}</h1>
+    ${C.teaser.length ? `<div class="stickers" aria-hidden="true">${C.teaser.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+    <p class="lead">${esc(C.intro)}</p>
+    <button class="btn primary wide" data-act="start">${N ? 'Check starten' : 'Los geht’s'}</button>
+    <p class="note">${N ? N + ' Facts · ' : ''}${esc(C.dauer || 'etwa 2 Minuten')}</p>`);
+  if (s <= N) {
+    const f = C.fakten[s - 1], a = S.antw[f.id];
+    const unten = a ? `<div class="more"><p>${esc(f.mehr)}</p>${beleg(f.id, a)}</div>`
+      : '<div class="duo"><button class="btn" data-act="ja">Wusste ich vorher</button><button class="btn primary" data-act="nein">Neu für mich</button></div>';
+    return zeige(`${meter(`Fact ${s} von ${N}`, Math.round(100 * (s - 1 + (a ? 1 : 0)) / N))}
+      <article class="fact${a ? ' open' : ''}"><p class="q">Wussten Sie schon?</p><p class="hook">${esc(f.hook)}</p><h2 class="ftext">${esc(f.text)}</h2>${unten}</article>
+      ${a ? `<button class="btn primary wide" data-act="weiter">${s < N ? 'Nächster Fact' : 'Auf zur Zielgeraden'}</button>` : ''}`);
+  }
+  if (s < ZIEL) {
+    const ids = seiteVon(s).filter(aktiv);
+    const knopf = letzteSeite(s) ? `<button class="btn primary wide" data-act="senden">${N ? 'Ins Ziel laufen' : 'Absenden'}</button>`
+      : autoWeiter(ids, s) ? '' : `<p class="hint mahnung" id="seite-hinweis" hidden>Bitte bei Ihrer Auswahl noch genauer antippen.</p><button class="btn primary wide" data-act="weiter" id="seite-weiter"${seiteOk(ids) ? '' : ' disabled'}>Weiter</button>`;
+    zeige(`${meter(N ? 'Zielgerade' : 'Ihre Antworten', Math.round(100 * (s - N) / P))}${ids.map((id, i) => teil(id, i === 0)).join('')}${knopf}`);
+    return knopfPruefen();
+  }
+  if (!N) return zeige(`${konfetti()}
+    <div class="danke"><img src="${LOGO_SK}" alt="Sport!Klasse Gymnasium Norf"><h2 class="big">Vielen Dank!</h2>
+      <p class="lead">Ihre Antworten helfen uns, Eltern noch besser über die Sportförderung zu informieren.</p></div>
+    <div class="cta"><h3>${esc(C.abschlussTitel)}</h3><p>${esc(C.abschluss)}</p>
+      ${/^https:\/\//.test(C.mehrUrl) ? `<a class="btn primary" href="${esc(C.mehrUrl)}" target="_blank" rel="noopener">Mehr zur Sportförderung</a>` : ''}</div>`);
+  const k = S.bekannt.length;
+  const schnitt = S.stats && S.stats.n >= C.mindestAntworten ? ` Im Schnitt kannten Eltern ${de(S.stats.summeBekannt / S.stats.n)}.` : '';
+  zeige(`${konfetti()}
+    <div class="bib"><div class="bib-top">Sport<b>!</b>Check · Ihre Startnummer</div><i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i><i class="pin p4"></i>
+      <p class="bibnum">${k}/${N}</p><h2 class="level">${esc(stufe(k))}</h2>
+      <img src="${LOGO_SK}" alt="Sport!Klasse Gymnasium Norf"></div>
+    <p class="lead center">Sie kannten ${k} von ${N} Fakten.${schnitt} Jetzt kennen Sie alle ${N}.</p>
+    <div class="cta"><h3>${esc(C.abschlussTitel)}</h3><p>${esc(C.abschluss)}</p>
+      ${/^https:\/\//.test(C.mehrUrl) ? `<a class="btn primary" href="${esc(C.mehrUrl)}" target="_blank" rel="noopener">Mehr zur Sportförderung</a>` : ''}</div>
+    <button class="btn wide" data-act="neu">Neu starten für die nächste Person</button>`);
+}
+
+stage.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip) {
+    const grp = chip.dataset.grp, id = chip.dataset.id;
+    const markiere = test => stage.querySelectorAll('.chip').forEach(c => { if (c.dataset.grp === grp) c.setAttribute('aria-pressed', test(c.dataset.id)); });
+    const q = grp.startsWith('q:') ? FR[grp.slice(2)] : null;
+    const zeigeDetails = () => stage.querySelectorAll('.detail').forEach(d => {
+      const [g1, g2, g3] = d.dataset.fuer.split(':');
+      d.hidden = g1 === 'rz' ? !(S.rk[g2] || new Set()).has(g3) : !(S.offen[g1] || new Set()).has(g2);
+    });
+    if (chip.dataset.gruppe) {                                           // Oberbegriff auf- oder zuklappen
+      const g = chip.dataset.gruppe, offen = S.offen[grp] = S.offen[grp] || new Set();
+      const set = grp === 'kan' ? S.kan : S.wun, liste = grp === 'kan' ? C.kanaele : C.wunsch;
+      if (offen.has(g)) { offen.delete(g); liste.filter(x => x.gruppe === g).forEach(x => set.delete(x.id)); }
+      else { offen.add(g); if (grp === 'kan') S.kan.delete('erstmals'); }
+      stage.querySelectorAll('.chip').forEach(c => {
+        if (c.dataset.grp !== grp) return;
+        const an = c.dataset.gruppe ? offen.has(c.dataset.gruppe) : set.has(c.dataset.id);
+        c.setAttribute('aria-pressed', an); if (c.dataset.gruppe) c.setAttribute('aria-expanded', an);
+      });
+      zeigeDetails(); knopfPruefen();
+      return;
+    }
+    if (grp.startsWith('rz:')) {                                         // Kanal antippen = kenne ich
+      const qid = grp.slice(3), z = chip.dataset.zeile, sel = S.rk[qid] = S.rk[qid] || new Set();
+      if (z === '_keine') { S.rk0[qid] = !S.rk0[qid]; if (S.rk0[qid]) { sel.clear(); S.a[qid] = {}; } }
+      else if (sel.has(z)) { sel.delete(z); if (S.a[qid]) delete S.a[qid][z]; }
+      else { sel.add(z); S.rk0[qid] = false; }
+      stage.querySelectorAll('.chip').forEach(c => { if (c.dataset.grp === grp) c.setAttribute('aria-pressed', c.dataset.zeile === '_keine' ? !!S.rk0[qid] : sel.has(c.dataset.zeile)); });
+      stage.querySelectorAll(`.chip[data-grp^="r:${qid}:"]`).forEach(c => { const zz = c.dataset.grp.split(':')[2]; c.setAttribute('aria-pressed', (S.a[qid] || {})[zz] === c.dataset.id); });
+      zeigeDetails(); knopfPruefen();
+      return;
+    }
+    if (grp === 'kan' || grp === 'wun' || (q && q.typ === 'mehr')) {       // Mehrfachauswahl
+      const liste = grp === 'kan' ? C.kanaele : grp === 'wun' ? C.wunsch : q.optionen;
+      const set = grp === 'kan' ? S.kan : grp === 'wun' ? S.wun : (S.a[q.id] = S.a[q.id] || new Set());
+      const allein = x => x === 'erstmals' || !!(liste.find(o => o.id === x) || {}).allein;
+      if (set.has(id)) set.delete(id);
+      else if (allein(id)) { set.clear(); set.add(id); if (S.offen[grp]) S.offen[grp].clear(); }
+      else { [...set].filter(allein).forEach(x => set.delete(x)); set.add(id); }
+      markiere(x => set.has(x));
+      if (S.offen[grp]) stage.querySelectorAll('.chip[data-gruppe]').forEach(c => { if (c.dataset.grp === grp) { const an = S.offen[grp].has(c.dataset.gruppe); c.setAttribute('aria-pressed', an); c.setAttribute('aria-expanded', an); } });
+      zeigeDetails(); knopfPruefen();
+      return;
+    }
+    if (S.tippt) return;                                                   // Einfachauswahl
+    if (grp === 'erst' || grp === 'wann') S[grp] = id;
+    else if (q) S.a[q.id] = q.typ === 'skala' ? Number(id) : id;
+    else if (grp.startsWith('r:')) { const [, qid, z] = grp.split(':'); (S.a[qid] = S.a[qid] || {})[z] = id; }
+    markiere(x => x === id);
+    knopfPruefen();
+    if (autoWeiter(seiteVon(S.schritt).filter(aktiv), S.schritt)) {
+      S.tippt = true;
+      setTimeout(() => { S.tippt = false; weiter(); eltern(); }, ruhig ? 0 : 260);
+    }
+    return;
+  }
+  const b = e.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const act = b.dataset.act;
+  if (act === 'start') {
+    S.t0 = Date.now(); S.schritt = 1;
+    if (N) statistik(C.anlass).then(x => { S.stats = x; }).catch(() => {});   // ohne Fakten sehen Eltern keine Zahlen
+  } else if (act === 'ja' || act === 'nein') {
+    S.antw[C.fakten[S.schritt - 1].id] = act; S.sprung = true;
+  } else if (act === 'weiter') {
+    if (S.schritt > N && !seiteOk(seiteVon(S.schritt).filter(aktiv))) return;
+    weiter();
+  } else if (act === 'senden') {
+    const nach = w => C.fakten.filter(f => S.antw[f.id] === w).map(f => f.id);
+    S.bekannt = nach('ja');
+    const antworten = {};
+    (C.fragen || []).forEach(q => {
+      if (!aktiv(q.id)) return;
+      if (q.typ === 'raster' && q.stufen) {                                // nicht angetippt = „kenne ich nicht“
+        const sel = S.rk[q.id] || new Set();
+        if (!S.rk0[q.id] && !sel.size) return;
+        antworten[q.id] = Object.fromEntries(q.zeilen.map(z => [z.id, sel.has(z.id) && (S.a[q.id] || {})[z.id] ? S.a[q.id][z.id] : q.optionen[0].id]));
+        return;
+      }
+      const v = S.a[q.id]; if (v != null) antworten[q.id] = v instanceof Set ? [...v] : v;
+    });
+    const p = { anlass: C.anlass, bekannt: S.bekannt, neu: nach('nein'), unklar: nach('unklar'),
+      kanaele: [...S.kan], erst: S.erst, wann: S.wann, wunsch: [...S.wun], antworten, text: ($('#sc-text') || { value: '' }).value.trim().slice(0, 500),
+      dauer: Math.round((Date.now() - S.t0) / 1000), hp: ($('#sc-hp') || { value: '' }).value, meta: META };
+    const key = DEMO ? 'sc-demo' : 'sc-queue';
+    const l = st.get(key, []); l.push(p); st.set(key, l);
+    senden();
+    S.schritt = ZIEL;
+  } else if (act === 'neu') {
+    S = neuerLauf();
+  }
+  eltern();
+});
+
+/* ---------- QR-Code ---------- */
+function qrSvg(text) {
+  try {
+    const q = new QRLib.QRCode(-1, QRLib.Level.M);
+    q.addData(text); q.make();
+    const n = q.getModuleCount(), m = 2;
+    let d = '';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) d += `M${c + m} ${r + m}h1v1h-1z`;
+    return `<svg viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" role="img" aria-label="QR-Code zum Sport!Check" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#2b2b2b"/></svg>`;
+  } catch (e) { return '<p>QR-Code konnte nicht erzeugt werden.</p>'; }
+}
+
+/* ---------- Live-Wand ---------- */
+let wandTimer = 0, tickTimer = 0, wandN = 0;
+const zeile = (label, p) => `<div class="row"><span class="rl">${esc(label)}</span><span class="rt"><i style="width:${p}%"></i></span><span class="rv">${p} %</span></div>`;
+function zaehle(el, von, bis) {
+  if (ruhig || von === bis) { el.textContent = bis; return; }
+  const t0 = performance.now();
+  const schritt = t => { const r = Math.min(1, (t - t0) / 900); el.textContent = Math.round(von + (bis - von) * (1 - (1 - r) ** 3)); if (r < 1) requestAnimationFrame(schritt); };
+  requestAnimationFrame(schritt);
+}
+function malWand(s) {
+  zaehle($('#w-n'), wandN, s.n); wandN = s.n;
+  const leer = '<p>Noch wenige Antworten – machen Sie mit!</p>';
+  const f = C.fakten.map(x => { const v = s.fakten[x.id] || { bekannt: 0, neu: 0 }; return { l: x.kurz, p: pct(v.neu, v.bekannt + v.neu + (v.unklar || 0)) }; }).sort((a, b) => b.p - a.p).slice(0, 3);
+  $('#w-facts').innerHTML = s.n >= C.mindestAntworten ? f.map(o => zeile(o.l, o.p)).join('') : leer;
+  const k = C.kanaele.filter(x => x.id !== 'anderes' && x.id !== 'erstmals').map(x => ({ l: x.label, p: pct(s.kanaele[x.id] || 0, s.n) })).sort((a, b) => b.p - a.p).slice(0, 3);
+  $('#w-kan').innerHTML = s.n >= C.mindestAntworten ? k.map(o => zeile(o.l, o.p)).join('') : leer;
+  $('#w-stand').textContent = 'Live · aktualisiert ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + (DEMO ? ' · Beispieldaten' : '');
+}
+function wand() {
+  // Im Vorführmodus führt auch der QR-Code zur Demo-Abfrage – so landet beim Ausprobieren nichts in der Tabelle
+  const url = (C.oeffentlicheUrl || location.href.split('#')[0].split('?')[0]) + (DEMO && C.apiUrl ? '?demo' : '');
+  $('#qr').innerHTML = qrSvg(url);
+  const lade = async () => {
+    if (DEMO) demoLive.push(...beispiel(C.anlass, 1, (Date.now() % 99991) + 1, 0));
+    try { malWand(await statistik(C.anlass)); } catch (e) { $('#w-stand').textContent = 'Verbindung wird gesucht …'; }
+  };
+  lade(); wandTimer = setInterval(lade, DEMO ? 6000 : 15000);
+  let i = 0; const tick = $('#w-tick');
+  const naechster = () => { tick.style.opacity = 0; setTimeout(() => { const f = C.fakten[i++ % N]; tick.textContent = f.hook + ' – ' + f.text; tick.style.opacity = 1; }, ruhig ? 0 : 400); };
+  naechster(); tickTimer = setInterval(naechster, 8000);
+}
+
+/* ---------- Team-Auswertung (nur mit Schlüssel) ---------- */
+let letzte = null;
+function teamZeigen(drin) { $('#a-gate').hidden = drin; $('#a-body').hidden = !drin; $('#a-tools').hidden = !drin; }
+const zelle = p => `<td class="num" style="background:color-mix(in srgb,#4fae98 ${Math.round(p * .9)}%,var(--card));color:${p >= 80 ? '#fff' : 'var(--ink)'}">${p} %</td>`;
+const leerF = () => ({ n: 0, werte: {}, summe: 0, zeilen: {} });
+const RASTERFARBEN = ['#d6e9ee', '#97d6c7', '#4fae98', '#1e7b6e'];
+function fragePanel(q, f) {
+  let body;
+  if (q.typ === 'skala') {
+    body = `<p class="avg"><b>${f.n ? de(f.summe / f.n) : '–'}</b> von 5 im Schnitt</p>` +
+      [5, 4, 3, 2, 1].map(v => zeile(v + (v === 5 ? ' · ' + q.rechts : v === 1 ? ' · ' + q.links : ''), pct(f.werte[v] || 0, f.n))).join('');
+  } else if (q.typ === 'raster') {
+    const farbe = k => RASTERFARBEN[Math.round(k * (RASTERFARBEN.length - 1) / Math.max(1, q.optionen.length - 1))];
+    const letzte = q.optionen[q.optionen.length - 1];
+    body = `<div class="legend">${q.optionen.map((o, k) => `<span><i style="background:${farbe(k)}"></i>${esc(o.label)}</span>`).join('')}</div>` +
+      q.zeilen.map(z => { const zz = f.zeilen[z.id] || { _n: 0 };
+        return `<div class="row"><span class="rl">${esc(z.label)}</span><span class="rt">${q.optionen.map((o, k) => `<i style="width:${pct(zz[o.id] || 0, zz._n)}%;background:${farbe(k)}"></i>`).join('')}</span><span class="rv">${pct(zz[letzte.id] || 0, zz._n)} %</span></div>`; }).join('') +
+      `<p class="hint">Zahl rechts: „${esc(letzte.label)}“</p>`;
+  } else {
+    const o = q.optionen.map(x => ({ l: x.label, p: pct(f.werte[x.id] || 0, f.n) }));
+    if (q.typ === 'mehr') o.sort((a, b) => b.p - a.p);
+    body = o.map(x => zeile(x.l, x.p)).join('');
+  }
+  return `<section class="panel"><h2>${esc(q.kurz)}</h2><p class="hint">${esc(q.titel)} · ${f.n} Antworten${q.typ === 'mehr' ? ' · Mehrfachauswahl' : ''}</p>${body}</section>`;
+}
+async function team() {
+  const key = st.get('sc-key', '');
+  if (!key) { teamZeigen(false); $('#a-title').textContent = 'Sport!Check · Team-Auswertung'; return; }
+  teamZeigen(true);
+  const sel = $('#a-anlass');
+  let s;
+  try { s = await statistik(sel.value || C.anlass, key); }
+  catch (e) {
+    if (String(e.message) === 'schluessel') { st.del('sc-key'); teamZeigen(false); $('#a-err').hidden = false; $('#a-err').textContent = 'Der Schlüssel stimmt nicht.'; return; }
+    $('#a-title').textContent = 'Keine Verbindung zur Tabelle – bitte apiUrl und Internet prüfen.'; return;
+  }
+  letzte = s;
+  const alle = [...new Set([C.anlass, ...s.anlaesse.map(a => a.anlass)])];
+  sel.innerHTML = alle.map(a => `<option${a === s.anlass ? ' selected' : ''}>${esc(a)}</option>`).join('');
+  const n = s.n, fr = s.fragen || {};
+  const fakt = C.fakten.map(f => { const v = s.fakten[f.id] || { bekannt: 0, neu: 0, unklar: 0 }; const g = v.bekannt + v.neu + (v.unklar || 0);
+    return { f, b: pct(v.bekannt, g), neu: pct(v.neu, g), u: pct(v.unklar || 0, g), g }; }).sort((a, b) => a.b - b.b);
+  const wege = C.wunsch.filter(w => C.kanaele.some(k => k.id === w.id) && w.id !== 'anderes')
+    .map(w => ({ id: w.id, l: lab(C.kanaele, w.id), e: pct(s.kanaele[w.id] || 0, n), g: pct(s.wunsch[w.id] || 0, n) })).sort((a, b) => (b.g - b.e) - (a.g - a.e));
+  const nurWunsch = C.wunsch.filter(w => !C.kanaele.some(k => k.id === w.id) && w.id !== 'anderes')
+    .map(w => ({ id: w.id, l: w.label.replace(/^(Beim|Mit einem|Über die|Über den|Auf der|Auf|Am|Im|In der) /, ''), g: pct(s.wunsch[w.id] || 0, n) })).sort((a, b) => b.g - a.g);
+  const topWeg = C.kanaele.filter(k => k.id !== 'erstmals' && k.id !== 'anderes').map(k => ({ l: k.label, p: pct(s.kanaele[k.id] || 0, n) })).sort((a, b) => b.p - a.p)[0];
+  $('#a-title').textContent = !n ? 'Noch keine Antworten für „' + s.anlass + '“.'
+    : N ? `Am wenigsten bekannt: ${fakt[0].f.kurz} – ${fakt[0].neu} % war das neu.` : `${n} Teilnahmen · häufigster Weg: ${topWeg.l} (${topWeg.p} %)`;
+  $('#a-fakten').closest('.panel').hidden = !N;
+  $('#a-heat').closest('.panel').hidden = !N;
+  const luecke = wege[0], ia = FR.interesse && fr.interesse;
+  $('#a-kpis').innerHTML = [
+    [n, 'Teilnahmen'],
+    N ? [n ? de(s.summeBekannt / n) + ' / ' + N : '–', 'Fakten im Schnitt bekannt'] : null,
+    [pct(s.kanaele.erstmals || 0, n) + ' %', 'heute zum ersten Mal gehört'],
+    ia ? [pct(ia.werte[FR.interesse.optionen[0].id] || 0, ia.n) + ' %', esc(FR.interesse.kurz) + ': ' + esc(FR.interesse.optionen[0].label)] : null,
+    [luecke && n && luecke.g > luecke.e ? '+' + (luecke.g - luecke.e) : '–', luecke && n && luecke.g > luecke.e ? 'Prozentpunkte Lücke bei „' + esc(luecke.l) + '“' : 'größte Lücke']
+  ].filter(Boolean).map(k => `<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  $('#a-fakten').innerHTML = fakt.map(o => `<div class="row"><span class="rl">${esc(o.f.kurz)}</span><span class="rt"><i style="width:${o.b}%"></i><i style="width:${o.g ? o.neu : 0}%"></i><i style="width:${o.g ? o.u : 0}%"></i></span><span class="rv">${o.b} % bek.</span></div>`).join('');
+  const paar = (l, e, g) => `<div class="row pair"><span class="rl">${esc(l)}</span><span><span class="rt"><i style="width:${e || 0}%"></i></span><span class="rt g"><i style="width:${g}%"></i></span></span><span class="rv">${e == null ? '–' : e + ' %'}<br>${g} %</span></div>`;
+  $('#a-wege').innerHTML = wege.map(w => paar(w.l, w.e, w.g)).join('') + nurWunsch.map(w => paar(w.l + ' (neues Angebot)', null, w.g)).join('');
+  const mund = C.kanaele.filter(k => !C.wunsch.some(w => w.id === k.id) && k.id !== 'erstmals');
+  $('#a-mund').textContent = 'Nur als Weg abgefragt: ' + mund.map(k => `${k.label} ${pct(s.kanaele[k.id] || 0, n)} %`).join(' · ');
+  const erst = C.kanaele.map(k => ({ l: k.label, e: pct((s.erst || {})[k.id] || 0, n), g: pct(s.kanaele[k.id] || 0, n) })).filter(x => x.e || x.g).sort((a, b) => b.e - a.e || b.g - a.g);
+  $('#a-erst').innerHTML = erst.map(x => paar(x.l, x.e, x.g)).join('') || '<p class="hint">Noch keine Antworten.</p>';
+  $('#a-wann').innerHTML = C.wann.map(w => zeile(w.label, pct((s.wann || {})[w.id] || 0, n))).join('');
+  $('#a-gruppen').innerHTML = Object.keys(C.gruppen).map(g => ({ l: C.gruppen[g], p: pct((s.gruppen || {})[g] || 0, n) })).sort((a, b) => b.p - a.p).map(x => zeile(x.l, x.p)).join('');
+  $('#a-fragen').innerHTML = (C.fragen || []).map(q => fragePanel(q, fr[q.id] || leerF())).join('');
+  const zeilenH = [{ l: 'Alle Eltern', n, x: Object.fromEntries(C.fakten.map(f => [f.id, (s.fakten[f.id] || {}).bekannt || 0])) },
+    ...C.kanaele.filter(k => ((s.kreuz || {})[k.id] || {})._n >= 3).map(k => ({ l: k.label, n: s.kreuz[k.id]._n, x: s.kreuz[k.id] })).sort((a, b) => b.n - a.n)];
+  $('#a-heat').innerHTML = `<thead><tr><th>Weg</th><th class="num">n</th>${C.fakten.map(f => `<th class="num">${esc(f.kurz)}</th>`).join('')}</tr></thead><tbody>` +
+    zeilenH.map(z => `<tr><td>${esc(z.l)}</td><td class="num">${z.n}</td>${C.fakten.map(f => zelle(pct(z.x[f.id] || 0, z.n))).join('')}</tr>`).join('') + '</tbody>';
+  const jahre = s.anlaesse.slice().sort((a, b) => a.anlass.localeCompare(b.anlass, 'de'));
+  $('#a-jtab').innerHTML = `<thead><tr><th>Anlass</th><th class="num">Teilnahmen</th>${N ? '<th class="num">Fakten bekannt</th>' : ''}<th class="num">Erstmals gehört</th></tr></thead><tbody>` +
+    jahre.map(a => `<tr><td>${esc(a.anlass)}</td><td class="num">${a.n}</td>${N ? `<td class="num">${pct(a.bekannt, a.gefragt)} %</td>` : ''}<td class="num">${pct(a.erstmals, a.n)} %</td></tr>`).join('') + '</tbody>';
+  const texte = (s.texte || []).slice().reverse();
+  $('#a-texte').innerHTML = texte.length ? texte.map(t => `<li>${esc(t)}</li>`).join('') : '<li>Noch keine Freitexte.</li>';
+}
+$('#a-gate').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('#a-key').value.trim();
+  if (!v) return;
+  st.set('sc-key', v); $('#a-key').value = ''; $('#a-err').hidden = true;
+  team();
+});
+$('#a-anlass').addEventListener('change', team);
+$('#a-neu').addEventListener('click', team);
+$('#a-aus').addEventListener('click', () => { st.del('sc-key'); letzte = null; team(); });
+$('#a-copy').addEventListener('click', () => {
+  const s = letzte; if (!s || !s.n) return;
+  const n = s.n, fr = s.fragen || {};
+  const fakt = C.fakten.map(f => { const v = s.fakten[f.id] || { bekannt: 0, neu: 0, unklar: 0 }; const g = v.bekannt + v.neu + (v.unklar || 0); return { l: f.kurz, b: pct(v.bekannt, g), u: pct(v.unklar || 0, g) }; }).sort((a, b) => a.b - b.b);
+  const kan = C.kanaele.map(k => ({ l: k.label, p: pct(s.kanaele[k.id] || 0, n) })).sort((a, b) => b.p - a.p).slice(0, 3);
+  const w = C.wunsch.filter(x => C.kanaele.some(k => k.id === x.id) && x.id !== 'anderes').map(x => ({ l: lab(C.kanaele, x.id), d: pct(s.wunsch[x.id] || 0, n) - pct(s.kanaele[x.id] || 0, n), g: pct(s.wunsch[x.id] || 0, n), e: pct(s.kanaele[x.id] || 0, n) })).sort((a, b) => b.d - a.d)[0];
+  const fragen = (C.fragen || []).map(q => {
+    const f = fr[q.id] || leerF();
+    if (!f.n) return '';
+    if (q.typ === 'skala') return `${q.kurz}: Ø ${de(f.summe / f.n)} von 5 (${f.n} Antworten)`;
+    if (q.typ === 'raster') return `${q.kurz}: ` + q.zeilen.map(z => { const zz = f.zeilen[z.id] || { _n: 0 }; return `${z.label} – ${pct(zz[q.optionen[0].id] || 0, zz._n)} % ${q.optionen[0].label.toLowerCase()}`; }).join('; ');
+    const o = q.optionen.map(x => ({ l: x.label, p: pct(f.werte[x.id] || 0, f.n) })).sort((a, b) => b.p - a.p).slice(0, q.typ === 'mehr' ? 3 : 1);
+    return `${q.kurz}: ${o.map(x => `${x.l} (${x.p} %)`).join(', ')}`;
+  }).filter(Boolean);
+  const txt = [`Sport!Check – ${s.anlass}: ${n} Teilnahmen`,
+    N ? `Im Schnitt bekannt: ${de(s.summeBekannt / n)} von ${N} Fakten` : '',
+    N ? `Am wenigsten bekannt: ${fakt.slice(0, 3).map(x => `${x.l} (${x.b} %)`).join(', ')}` : '',
+    N ? `Am bekanntesten: ${fakt[fakt.length - 1].l} (${fakt[fakt.length - 1].b} %)` : '',
+    `Häufigste Wege: ${kan.map(x => `${x.l} (${x.p} %)`).join(', ')}`,
+    (() => { const e = C.kanaele.map(k => ({ l: k.label, p: pct((s.erst || {})[k.id] || 0, n) })).sort((a, b) => b.p - a.p).slice(0, 3); return `Erster Kontakt meist über: ${e.map(x => `${x.l} (${x.p} %)`).join(', ')}`; })(),
+    `Zum ersten Mal gehört: ${C.wann.map(x => `${x.label} ${pct((s.wann || {})[x.id] || 0, n)} %`).join(' · ')}`,
+    `Je Hebel: ${Object.keys(C.gruppen).map(g => `${C.gruppen[g]} ${pct((s.gruppen || {})[g] || 0, n)} %`).join(' · ')}`,
+    w && w.d > 0 ? `Größte Lücke: ${w.g} % wünschen sich Infos über „${w.l}“, erfahren haben dort ${w.e} %.` : '',
+    `Heute zum ersten Mal gehört: ${pct(s.kanaele.erstmals || 0, n)} %`, ...fragen].filter(Boolean).join('\n');
+  const out = $('#a-out');
+  const zeigen = () => { out.hidden = false; out.value = txt; out.select(); };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => { $('#a-copy').textContent = 'Kopiert'; setTimeout(() => { $('#a-copy').textContent = 'Zusammenfassung kopieren'; }, 2000); }, zeigen);
+  else zeigen();
+});
+
+/* ---------- Start ---------- */
+document.querySelectorAll('img.lsf').forEach(i => { i.src = LOGO_SF; });
+$('#w-title').textContent = C.frage;
+$('#w-text').textContent = C.wandText;
+$('#foot').innerHTML = 'Anonym: keine Namen, keine Kontaktdaten. Die Antworten nutzt nur die Sportförderung, um ihre Informationen zu verbessern.' +
+  (/^https:\/\//.test(C.impressumUrl) || /^https:\/\//.test(C.datenschutzUrl) ? '<br>' : '') +
+  (/^https:\/\//.test(C.impressumUrl) ? `<a href="${esc(C.impressumUrl)}">Impressum</a>` : '') +
+  (/^https:\/\//.test(C.datenschutzUrl) ? `<a href="${esc(C.datenschutzUrl)}">Datenschutz</a>` : '');
+$('#demo').hidden = !DEMO;
+if (C.wand === false) $('#demo a[href="#wand"]').remove();
+if (!N) document.querySelector('#eltern .track').style.display = 'none';
+function route() {
+  const v = location.hash.slice(1);
+  const ziel = v === 'wand' && C.wand !== false ? 'wand' : (v === 'team' || v === 'auswertung') ? 'team' : 'eltern';
+  document.querySelectorAll('.view').forEach(el => { el.hidden = el.id !== ziel; });
+  clearInterval(wandTimer); clearInterval(tickTimer);
+  document.title = ziel === 'wand' ? 'Sport!Check Live' : ziel === 'team' ? 'Sport!Check Team' : 'Sport!Check';
+  if (ziel === 'wand') wand(); else if (ziel === 'team') team(); else eltern();
+}
+addEventListener('hashchange', route);
+route();
+senden(); setInterval(senden, 20000);
+}
+</script>
+</body>
+</html>
